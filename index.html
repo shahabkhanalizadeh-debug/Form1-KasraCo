@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرم جمع‌آوری اطلاعات فرآیندها — شرکت مهندسی کسرا</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .fade-in { animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pill-btn, .bucket-btn, .source-btn, .check-pill {
+      transition: all 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pill-btn.active, .bucket-btn.active, .source-btn.active, .check-pill.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      font-weight: 700;
+    }
+    .step-dot.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .step-dot.done {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(15,23,42,0.22);
+      display: none;
+    }
+    .toast-box.show { display: flex; align-items: center; gap: 8px; animation: fadeIn 0.15s ease; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Full-Width Minimal Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-xs shrink-0 tracking-tight">کسرا</div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-[15px] text-slate-900 truncate">فرم کوتاه جمع‌آوری اطلاعات فرآیندهای کاری</h1>
+          <p class="text-[11.5px] text-slate-500 truncate">شرکت مهندسی کسرا · بدون نیاز به تاریخ‌خوانی و اکسل · زمان تکمیل: ۱۰ تا ۱۵ دقیقه</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-[11.5px] text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full font-bold tabular">
+          <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          مهلت تکمیل و ارسال فرم: یکشنبه ۱۴۰۵/۰۹/۰۸
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-[11.5px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          ذخیره خودکار فعال
+        </span>
+        <button id="btnBackHome" type="button" class="hidden text-[12.5px] font-bold text-slate-700 hover:text-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors">
+          تغییر فرم
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Main Workspace -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
+
+    <!-- Slim Full-Width Psychological Safety Notice -->
+    <div id="safetyNotice" class="mb-6 px-4 py-3 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center gap-3">
+      <div class="w-7 h-7 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </div>
+      <p class="text-[12.5px] leading-relaxed text-slate-600">
+        <strong class="text-slate-900">همکار گرامی،</strong> این اطلاعات صرفاً برای شناخت گلوگاه‌های فرآیندی و کاهش دوباره‌کاری‌های روزمره تیم‌ها جمع‌آوری می‌شود، نه ارزیابی عملکرد افراد. در این فرم نیازی به جست‌وجوی تاریخ‌های دقیق نیست؛ <strong>برآورد صادقانه و تجربی امروز شما</strong> کاملاً کافی و ارزشمند است.
+      </p>
+    </div>
+
+    <!-- ==================== VIEW 1: LANDING (4 FULL-WIDTH EQUAL CARDS) ==================== -->
+    <section id="viewLanding" class="space-y-5 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-[16px] font-extrabold text-slate-900">لطفاً فرم مرتبط با حوزه کاری خود را انتخاب کنید</h2>
+          <p class="text-[12.5px] text-slate-500 mt-0.5">هر فرم کوتاه، کلیکی و مخصوص نقش کاری شما طراحی شده است.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <!-- Card 1: Hiring + Onboarding Customer View -->
+        <div class="bg-white rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">مدیران دپارتمان‌ها و HR</span>
+              <span class="text-[11px] text-slate-400 font-semibold shrink-0">~ ۱۰ تا ۱۵ دقیقه</span>
+            </div>
+            <h3 class="font-extrabold text-[15.5px] text-slate-900 leading-snug">۱. جذب و استخدام نیروی جدید و تجربه روز اول</h3>
+            <p class="text-[12.5px] text-slate-500 leading-relaxed">ثبت موقعیت‌های باز دپارتمان شما، چند استخدام اخیر و وضعیت آمادگی ۵ واحد پشتیبان در روز اول ورود نیرو.</p>
+            <div class="px-3 py-1.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11.5px] font-bold text-indigo-900">
+              مدیران تمامی دپارتمان‌ها این بخش را تکمیل کنند.
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" data-select-role="hiring" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-[12.5px] font-bold py-2.5 px-3 rounded-xl transition-colors">شروع تکمیل فرم</button>
+            <button type="button" data-copy-link="hiring" title="کپی لینک مستقیم این فرم" class="text-slate-500 hover:text-slate-900 hover:bg-slate-100 p-2.5 rounded-xl border border-slate-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Onboarding 5 Support Units -->
+        <div class="bg-white rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10.5px] font-bold leading-relaxed">۵ واحد پشتیبان: IT، CRM، اداری، مالی و HR</span>
+              <span class="text-[11px] text-slate-400 font-semibold shrink-0">~ ۱۰ تا ۱۵ دقیقه</span>
+            </div>
+            <h3 class="font-extrabold text-[15.5px] text-slate-900 leading-snug">۲. آنبوردینگ نیروی جدید</h3>
+            <p class="text-[12.5px] text-slate-500 leading-relaxed">ویژه واحدهای IT، CRM، اداری پشتیبانی، مالی و HR برای ثبت کیفیت اطلاع‌رسانی و زمان تحویل خدمات ورود نیرو.</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" data-select-role="onboarding" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-[12.5px] font-bold py-2.5 px-3 rounded-xl transition-colors">شروع تکمیل فرم</button>
+            <button type="button" data-copy-link="onboarding" title="کپی لینک مستقیم این فرم" class="text-slate-500 hover:text-slate-900 hover:bg-slate-100 p-2.5 rounded-xl border border-slate-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Admin Buy (Petty Cash vs Official) -->
+        <div class="bg-white rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">واحد اداری و پشتیبانی</span>
+              <span class="text-[11px] text-slate-400 font-semibold shrink-0">~ ۱۰ تا ۱۵ دقیقه</span>
+            </div>
+            <h3 class="font-extrabold text-[15.5px] text-slate-900 leading-snug">۳. کارپردازی و خرید اقلام اداری</h3>
+            <p class="text-[12.5px] text-slate-500 leading-relaxed">تفکیک‌شده در دو بخش: تنخواه گردانی (زیر ۱۰ میلیون) و خریدهای رسمی بالای ۱۰ میلیون (مدیرعامل کسرا و هولدینگ).</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" data-select-role="admin_buy" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-[12.5px] font-bold py-2.5 px-3 rounded-xl transition-colors">شروع تکمیل فرم</button>
+            <button type="button" data-copy-link="admin_buy" title="کپی لینک مستقیم این فرم" class="text-slate-500 hover:text-slate-900 hover:bg-slate-100 p-2.5 rounded-xl border border-slate-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: IT Buy -->
+        <div class="bg-white rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold">واحد فناوری اطلاعات (IT)</span>
+              <span class="text-[11px] text-slate-400 font-semibold shrink-0">~ ۱۰ تا ۱۵ دقیقه</span>
+            </div>
+            <h3 class="font-extrabold text-[15.5px] text-slate-900 leading-snug">۴. سفارش و تأمین اقلام و تجهیزات IT</h3>
+            <p class="text-[12.5px] text-slate-500 leading-relaxed">وضعیت لحظه‌ای کارتابل Nenus، تعداد خریدهای مصرفی و اموالی، چند خرید اخیر و موارد برگشت‌خورده.</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" data-select-role="it_buy" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-[12.5px] font-bold py-2.5 px-3 rounded-xl transition-colors">شروع تکمیل فرم</button>
+            <button type="button" data-copy-link="it_buy" title="کپی لینک مستقیم این فرم" class="text-slate-500 hover:text-slate-900 hover:bg-slate-100 p-2.5 rounded-xl border border-slate-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FULL-WIDTH WIZARD ==================== -->
+    <section id="viewWizard" class="hidden space-y-5 fade-in">
+
+      <!-- Wizard Top Bar & Dynamic Step Progress -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span id="wizRoleBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200"></span>
+            <button id="btnResetForm" type="button" class="text-[11.5px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-0.5 rounded-lg transition-colors">پاک کردن فرم</button>
+          </div>
+          <h2 id="wizTitle" class="font-extrabold text-[17px] text-slate-900"></h2>
+        </div>
+
+        <!-- Step Indicators -->
+        <div id="wizardStepsBar" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <!-- Dynamic Step Content -->
+      <div id="wizardBody" class="space-y-5"></div>
+
+      <!-- Step Navigation Footer -->
+      <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex items-center justify-between gap-3">
+        <button id="btnPrevStep" type="button" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-[13px] transition-colors">
+          مرحله قبل
+        </button>
+        <button id="btnNextStep" type="button" class="px-7 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[13.5px] transition-colors shadow-sm">
+          مرحله بعد
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: THANK YOU & SEND ==================== -->
+    <section id="viewDone" class="hidden space-y-5 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Right Action Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="text-[18px] font-extrabold text-slate-900">سپاس از وقت و همکاری شما!</h2>
+          <p class="text-[13px] text-slate-600 leading-relaxed">
+            پاسخ‌های شما آماده ارسال است. کافیست روی دکمه مشکی زیر بزنید و متن کپی‌شده را در پیام‌رسان یا ایمیل برای مشاور پروژه ارسال کنید.
+          </p>
+
+          <div class="pt-2 flex flex-col gap-2.5">
+            <button id="btnCopySummary" type="button" class="w-full px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[13.5px] shadow-sm flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>کپی پاسخ‌ها برای ارسال به مشاور</span>
+            </button>
+            <button id="btnDownloadJson" type="button" class="w-full px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-[12.5px] flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>دانلود فایل پاسخ (JSON)</span>
+            </button>
+          </div>
+
+          <div id="copySuccessHint" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[12.5px] font-bold text-emerald-800">
+            متن پاسخ‌ها کپی شد! همین الان می‌توانید در چت پیام‌رسان Paste و ارسال کنید.
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <button id="btnEditAgain" type="button" class="text-[12.5px] font-semibold text-slate-600 hover:text-slate-900 underline">بازگشت و ویرایش پاسخ‌ها</button>
+          </div>
+        </div>
+
+        <!-- Left Plain-Text Preview -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-extrabold text-slate-800">پیش‌نمایش متن آماده ارسال:</span>
+            <span class="text-[11px] text-slate-400">قابل ارسال در تلگرام، بله، واتساپ یا ایمیل</span>
+          </div>
+          <pre id="summaryPreviewBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-wrap overflow-x-auto font-sans max-h-[480px] overflow-y-auto"></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-4 text-center text-[11.5px] text-slate-500 border-t border-slate-200/60 bg-white/50 tabular">
+    فرم جمع‌آوری داده‌های میدانی پروژه بهبود فرآیندها — شرکت مهندسی کسرا · مشاور شهاب خانعلی زاده · مهلت تکمیل و ارسال: یکشنبه ۱۴۰۵/۰۹/۰۸
+  </footer>
+
+  <div id="toast" class="toast-box"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORE_KEY = 'kasra_field_data_v2_3';
+
+      /* Exact 8 Owner Departments (for department managers dropdown) */
+      const DEPARTMENTS = [
+        'شرکت Nexus',
+        'دپارتمان پشتیبانی مشتریان - بخش مشتریان عمومی',
+        'دپارتمان پشتیبانی مشتریان - سایر بخش‌ها',
+        'دپارتمان پشتیبانی مشتریان - دفتر تهران',
+        'دپارتمان توسعه کسب‌وکار',
+        'دپارتمان IT',
+        'دپارتمان HR',
+        'سایر دپارتمان‌ها و شرکت‌ها'
+      ];
+
+      /* Consolidated 6 Units for HR Special Reference Table (Customer Support merged as one) */
+      const HR_REFERENCE_UNITS = [
+        'شرکت Nexus',
+        'معاونت پشتیبانی مشتریان',
+        'دپارتمان توسعه کسب‌وکار',
+        'دپارتمان IT',
+        'دپارتمان HR',
+        'سایر دپارتمان‌ها و شرکت‌ها'
+      ];
+
+      /* Exact 5 Support Units for Onboarding */
+      const ONBOARDING_UNITS = [
+        { id: 'it', label: 'واحد IT (سیستم، ایمیل، Active Directory و ثبت تیکت CRM)' },
+        { id: 'crm', label: 'واحد CRM — معاونت پشتیبانی مشتریان (ایجاد دسترسی CRM پیرو تیکت IT)' },
+        { id: 'admin', label: 'واحد اداری و پشتیبانی (میز، صندلی و تجهیزات فیزیکی)' },
+        { id: 'finance', label: 'واحد مالی (عقد قرارداد و صدور احکام پرسنلی)' },
+        { id: 'hr', label: 'واحد HR (تعریف اثر انگشت، تردد و هماهنگی ورود)' }
+      ];
+
+      const ONBOARDING_DAY1_ITEMS = [
+        { id: 'it', label: 'سیستم و دسترسی‌های IT' },
+        { id: 'crm', label: 'دسترسی CRM' },
+        { id: 'admin', label: 'میز و صندلی اداری' },
+        { id: 'finance', label: 'قرارداد و حکم مالی' },
+        { id: 'hr', label: 'اثر انگشت و تردد HR' },
+        { id: 'all_ready', label: 'همه در روز اول آماده بود' }
+      ];
+
+      const ONBOARDING_DELAY_REASONS = [
+        'عدم اطلاع‌رسانی به‌موقع قبل از ورود نیرو',
+        'فراهم و در دسترس نبودن تجهیزات و زیرساخت‌های لازم',
+        'سایر'
+      ];
+
+      /* 5-Button Tap-Only Wait Buckets & Midpoints (Working Days) */
+      const WAIT_BUCKETS = [
+        { id: 'lt1d', label: 'کمتر از ۱ روز', midDays: 0.5 },
+        { id: '1_2d', label: '۱ تا ۲ روز', midDays: 1.5 },
+        { id: '3_5d', label: '۳ تا ۵ روز', midDays: 4.0 },
+        { id: '1_2w', label: '۱ تا ۲ هفته', midDays: 7.5 },
+        { id: 'gt2w', label: 'بالای ۲ هفته', midDays: 14.0 }
+      ];
+
+      const HIRING_BOTTLENECKS = [
+        'غربال رزومه',
+        'هماهنگی و انجام مصاحبه تخصصی',
+        'دوره کارآموزی/ آزمایشی',
+        'توافق همکاری و عقد قرارداد',
+        'سایر'
+      ];
+
+      const ADMIN_BUY_BOTTLENECKS = [
+        'تأیید مدیرعامل کسرا',
+        'تأیید مدیر هولدینگ',
+        'صف پرداخت هفتگی مالی',
+        'استعلام و خرید',
+        'برگشت به‌دلیل نقص مدارک'
+      ];
+
+      const IT_BUY_BOTTLENECKS = [
+        'تأیید مدیران',
+        'صف پرداخت مالی',
+        'استعلام و تأمین',
+        'ثبت کد اموال در حساب رایان سیستم'
+      ];
+
+      const ROLE_META = {
+        hiring: {
+          title: 'جذب و استخدام نیروی جدید و تجربه روز اول',
+          badge: 'ویژه مدیران دپارتمان‌ها و HR',
+          steps: [
+            { num: 1, title: 'تصویر امروز', sub: 'موقعیت‌های باز و آمار ۶ ماهه' },
+            { num: 2, title: 'نمونه‌های اخیر و معطلی‌ها', sub: 'تا ۵ مورد بدون تاریخ' },
+            { num: 3, title: 'نرخ تبدیل و روز اول نیرو', sub: 'نوسان + وضعیت ۵ واحد پشتیبان' }
+          ]
+        },
+        onboarding: {
+          title: 'آنبوردینگ نیروی جدید',
+          badge: '۵ واحد پشتیبان: IT، CRM، اداری، مالی و HR',
+          steps: [
+            { num: 1, title: 'وضعیت امروز و ورودی کار', sub: 'تعداد باز و اطلاع‌رسانی دیرهنگام' },
+            { num: 2, title: 'نحوه پاسخگویی واحد شما', sub: 'بازه تحویل و موارد اخیر' }
+          ]
+        },
+        admin_buy: {
+          title: 'کارپردازی و خرید اقلام اداری و پشتیبانی',
+          badge: 'ویژه واحد اداری و پشتیبانی',
+          steps: [
+            { num: 1, title: 'تنخواه گردانی و خریدهای رسمی', sub: 'تفکیک کامل دو جریان' },
+            { num: 2, title: '۵ خرید رسمی و معطلی‌ها', sub: 'فقط بالای ۱۰ میلیون بدون تاریخ' },
+            { num: 3, title: 'برگشت‌کاری و نوسان', sub: 'نرخ برگشت در Nenus' }
+          ]
+        },
+        it_buy: {
+          title: 'سفارش و تأمین اقلام و تجهیزات IT',
+          badge: 'ویژه واحد فناوری اطلاعات (IT)',
+          steps: [
+            { num: 1, title: 'کارتابل امروز و آمار ۶ ماهه', sub: 'مصرفی، اموالی و محل توقف' },
+            { num: 2, title: '۵ خرید اخیر و معطلی‌ها', sub: 'تک‌عددی بدون تاریخ' },
+            { num: 3, title: 'برگشت‌کاری و نوسان', sub: 'نرخ برگشت در Nenus' }
+          ]
+        }
+      };
+
+      function createDefaultData() {
+        const hrRefHire = {};
+        const hrRefExit = {};
+        const hrRefUnder6m = {};
+        HR_REFERENCE_UNITS.forEach((u) => {
+          hrRefHire[u] = '';
+          hrRefExit[u] = '';
+          hrRefUnder6m[u] = '';
+        });
+
+        return {
+          hiring: {
+            department: '',
+            respondent: '',
+            openPositions: '',
+            oldestOpenDays: '',
+            hiredLast6m: '',
+            dataSource: 'estimate',
+            hrDeptCounts: hrRefHire,
+            hrExitCounts: hrRefExit,
+            hrExitUnder6mCounts: hrRefUnder6m,
+            cases: [
+              { title: '', totalDays: '', bottleneck: '', bottleneckOther: '' },
+              { title: '', totalDays: '', bottleneck: '', bottleneckOther: '' }
+            ],
+            hiringMainPain: '',
+            stageWaits: {
+              screening: '',
+              interview: '',
+              contract: ''
+            },
+            interviewToAccept: null,
+            reworkOutOf10: null,
+            hasInternship: 'no',
+            internDays: '',
+            internToHire: null,
+            pertBest: '',
+            pertNormal: '',
+            pertWorst: '',
+            day1NotReady: [],
+            daysAfterDay1ToComplete: '',
+            mainPain: ''
+          },
+          onboarding: {
+            unitId: '',
+            respondent: '',
+            openNow: '',
+            servedLast6m: '',
+            lateNoticeOutOf10: null,
+            hasChecklist: 'no',
+            offboardTotalCount: '',
+            offboardDelayCount: '',
+            dataSource: 'estimate',
+            localWaitBucket: '',
+            pertBest: '',
+            pertNormal: '',
+            pertWorst: '',
+            pertUnit: 'day',
+            cases: [
+              { dept: '', totalDays: '', delayReason: '', delayReasonOther: '' },
+              { dept: '', totalDays: '', delayReason: '', delayReasonOther: '' }
+            ],
+            mainPain: ''
+          },
+          admin_buy: {
+            respondent: '',
+            pettyWeeklyCount: '',
+            pettyDelayOutOf10: null,
+            pettyWeeklyHours: '',
+            count10to50: '',
+            countOver50: '',
+            countCancelled: '',
+            openOfficialNow: '',
+            oldestOpenDays: '',
+            wipAtCeo: '',
+            wipAtHolding: '',
+            wipAtFinance: '',
+            wipAtSourcing: '',
+            dataSource: 'system',
+            cases: [
+              { title: '', tier: '10to50', totalDays: '', bottleneck: '' },
+              { title: '', tier: '10to50', totalDays: '', bottleneck: '' }
+            ],
+            stageWaits: {
+              ceoApprove: '',
+              holdingApprove: '',
+              financePay: '',
+              sourcingDeliver: ''
+            },
+            reworkOutOf10: null,
+            pertBest: '',
+            pertNormal: '',
+            pertWorst: '',
+            mainPain: ''
+          },
+          it_buy: {
+            respondent: '',
+            openNow: '',
+            oldestOpenDays: '',
+            wipAtCeo: '',
+            wipAtHolding: '',
+            wipAtFinance: '',
+            wipAtSourcing: '',
+            wipAtAssetCode: '',
+            countConsumable: '',
+            countAsset: '',
+            countCancelled: '',
+            dataSource: 'system',
+            cases: [
+              { title: '', kind: 'consumable', totalDays: '', bottleneck: '' },
+              { title: '', kind: 'asset', totalDays: '', bottleneck: '' }
+            ],
+            stageWaits: {
+              mgrApprove: '',
+              financePay: '',
+              buyDeliver: '',
+              assetCode: ''
+            },
+            reworkOutOf10: null,
+            pertBest: '',
+            pertNormal: '',
+            pertWorst: '',
+            mainPain: ''
+          }
+        };
+      }
+
+      let db = loadDb();
+      let currentRole = null;
+      let currentStep = 1;
+
+      function loadDb() {
+        const def = createDefaultData();
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          Object.keys(def).forEach((k) => {
+            if (parsed[k] && typeof parsed[k] === 'object') {
+              def[k] = Object.assign({}, def[k], parsed[k]);
+              if (def[k].stageWaits && parsed[k].stageWaits) {
+                def[k].stageWaits = Object.assign({}, def[k].stageWaits, parsed[k].stageWaits);
+              }
+              if (def[k].hrDeptCounts && parsed[k].hrDeptCounts) {
+                def[k].hrDeptCounts = Object.assign({}, def[k].hrDeptCounts, parsed[k].hrDeptCounts);
+              }
+              if (def[k].hrExitCounts && parsed[k].hrExitCounts) {
+                def[k].hrExitCounts = Object.assign({}, def[k].hrExitCounts, parsed[k].hrExitCounts);
+              }
+              if (def[k].hrExitUnder6mCounts && parsed[k].hrExitUnder6mCounts) {
+                def[k].hrExitUnder6mCounts = Object.assign({}, def[k].hrExitUnder6mCounts, parsed[k].hrExitUnder6mCounts);
+              }
+            }
+          });
+          return def;
+        } catch (e) {
+          return def;
+        }
+      }
+
+      function saveDb() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      const FA = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      function toFa(v) {
+        return String(v == null ? '' : v).replace(/\d/g, (d) => FA[Number(d)]);
+      }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function copyTextSafe(text, onSuccess) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) onSuccess();
+          else showToast('لطفاً متن داخل کادر را انتخاب و کپی کنید.');
+        } catch (e) {
+          showToast('لطفاً متن داخل کادر را انتخاب و کپی کنید.');
+        }
+      }
+
+      function getBucketLabel(id) {
+        const b = WAIT_BUCKETS.find((x) => x.id === id);
+        return b ? b.label : '-';
+      }
+      function getBucketMid(id) {
+        const b = WAIT_BUCKETS.find((x) => x.id === id);
+        return b ? b.midDays : null;
+      }
+
+      /* -------------------- REUSABLE UI WIDGETS -------------------- */
+      function renderOutOf10Pills(fieldName, currentVal, label) {
+        let pills = '';
+        for (let i = 0; i <= 10; i++) {
+          const active = currentVal === i;
+          pills += `<button type="button" data-pill-field="${fieldName}" data-pill-val="${i}" class="pill-btn tabular w-9 h-9 rounded-xl border text-[13px] font-semibold ${active ? 'active' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">${toFa(i)}</button>`;
+        }
+        return `
+          <div class="space-y-2">
+            <label class="block text-[13px] font-bold text-slate-800 leading-snug">${label}</label>
+            <div class="flex flex-wrap items-center gap-1.5">${pills}</div>
+            <div class="text-[11px] text-slate-400">روی یک عدد از ۰ تا ۱۰ کلیک کنید${currentVal !== null && currentVal !== undefined ? ' — انتخاب فعلی: <strong class="text-slate-800">' + toFa(currentVal) + ' از ۱۰ مورد</strong>' : ''}</div>
+          </div>
+        `;
+      }
+
+      /* Full-width aligned single-line wait bucket row */
+      function renderWaitBucketRow(bucketTarget, currentVal, label) {
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-[290px_1fr] items-center gap-3 py-3 border-b border-slate-100 last:border-b-0">
+            <span class="text-[13px] font-bold text-slate-800">${label}</span>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              ${WAIT_BUCKETS.map((b) => `
+                <button type="button" data-bucket-target="${bucketTarget}" data-bucket-val="${b.id}" class="bucket-btn flex-1 min-w-[100px] text-center px-3 py-2 rounded-xl border text-[12px] font-semibold whitespace-nowrap ${currentVal === b.id ? 'active' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">${b.label}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSourceToggle(currentVal) {
+        return `
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[12px] font-semibold text-slate-600">منبع اعداد این صفحه:</span>
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+              <button type="button" data-source-val="system" class="source-btn px-3 py-1.5 rounded-lg text-[11.5px] font-bold ${currentVal === 'system' ? 'active' : 'text-slate-600 hover:text-slate-900'}">از روی سیستم دیدم</button>
+              <button type="button" data-source-val="estimate" class="source-btn px-3 py-1.5 rounded-lg text-[11.5px] font-bold ${currentVal === 'estimate' ? 'active' : 'text-slate-600 hover:text-slate-900'}">تخمین تجربی من است</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderThreePointBlock(title, hint, d, unitLabel, showUnitToggle) {
+        const uText = showUnitToggle ? (d.pertUnit === 'hour' ? 'ساعت' : 'روز کاری') : unitLabel;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3.5 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="text-[14px] font-extrabold text-slate-900">${title}</div>
+                <p class="text-[12px] text-slate-500 mt-0.5">${hint}</p>
+              </div>
+              ${showUnitToggle ? `
+                <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+                  <button type="button" data-pert-unit="hour" class="source-btn px-3 py-1 rounded-lg text-[11.5px] font-bold ${d.pertUnit === 'hour' ? 'active' : 'text-slate-600'}">بر حسب ساعت</button>
+                  <button type="button" data-pert-unit="day" class="source-btn px-3 py-1 rounded-lg text-[11.5px] font-bold ${d.pertUnit !== 'hour' ? 'active' : 'text-slate-600'}">بر حسب روز کاری</button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-[12px] font-bold text-emerald-700 mb-1.5">سریع‌ترین / خوش‌بینانه‌ترین حالت (${uText})</label>
+                <input type="number" min="0" step="any" data-field="pertBest" value="${esc(d.pertBest)}" placeholder="مثلاً ۲" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[13px] font-bold" />
+              </div>
+              <div>
+                <label class="block text-[12px] font-bold text-slate-700 mb-1.5">معمول‌ترین حالت (${uText})</label>
+                <input type="number" min="0" step="any" data-field="pertNormal" value="${esc(d.pertNormal)}" placeholder="مثلاً ۵" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[13px] font-bold" />
+              </div>
+              <div>
+                <label class="block text-[12px] font-bold text-rose-700 mb-1.5">بدترین حالت وقتی کار گره می‌خورد (${uText})</label>
+                <input type="number" min="0" step="any" data-field="pertWorst" value="${esc(d.pertWorst)}" placeholder="مثلاً ۱۴" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[13px] font-bold" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------------------- RENDER WIZARD SHELL -------------------- */
+      function renderWizardStep() {
+        const meta = ROLE_META[currentRole];
+        const totalSteps = meta.steps.length;
+        document.getElementById('wizRoleBadge').textContent = meta.badge;
+        document.getElementById('wizTitle').textContent = meta.title;
+
+        const stepsBar = document.getElementById('wizardStepsBar');
+        stepsBar.innerHTML = meta.steps.map((st) => {
+          const isCur = st.num === currentStep;
+          const isDone = st.num < currentStep;
+          return `
+            <button type="button" data-jump-step="${st.num}" class="flex items-center gap-2 px-3 py-2 rounded-xl border text-right transition-all ${isCur ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+              <span class="step-dot w-6 h-6 rounded-full border text-[11.5px] font-extrabold flex items-center justify-center shrink-0 ${isCur ? 'active' : isDone ? 'done' : 'border-slate-300 text-slate-500'}">${toFa(st.num)}</span>
+              <div>
+                <div class="text-[12px] font-bold text-slate-800 leading-tight">${st.title}</div>
+                <div class="text-[10.5px] text-slate-400 hidden sm:block">${st.sub}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('btnPrevStep').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+        document.getElementById('btnNextStep').textContent = currentStep === totalSteps ? 'پایان و آماده‌سازی برای ارسال' : 'مرحله بعد';
+
+        const body = document.getElementById('wizardBody');
+        const d = db[currentRole];
+
+        if (currentRole === 'hiring') body.innerHTML = renderHiringStep(d, currentStep);
+        else if (currentRole === 'onboarding') body.innerHTML = renderOnboardingStep(d, currentStep);
+        else if (currentRole === 'admin_buy') body.innerHTML = renderAdminBuyStep(d, currentStep);
+        else if (currentRole === 'it_buy') body.innerHTML = renderItBuyStep(d, currentStep);
+      }
+
+      /* ==================== FORM 1: HIRING + ONBOARDING EXPERIENCE ==================== */
+      function renderHiringStep(d, step) {
+        if (step === 1) {
+          const isHr = d.department === 'دپارتمان HR';
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="${isHr ? 'lg:col-span-5' : 'lg:col-span-12'} bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[13px] font-bold text-slate-800 mb-1.5">دپارتمان / شرکت شما <span class="text-rose-600">*</span></label>
+                    <select data-field="department" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px] bg-white font-bold text-slate-900">
+                      <option value="">— انتخاب دپارتمان —</option>
+                      ${DEPARTMENTS.map((dep) => `<option value="${esc(dep)}" ${d.department === dep ? 'selected' : ''}>${esc(dep)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[13px] font-bold text-slate-800 mb-1.5">نام شما (اختیاری)</label>
+                    <input type="text" data-field="respondent" value="${esc(d.respondent)}" placeholder="مثلاً مهندس ..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 ${isHr ? 'sm:grid-cols-1' : 'md:grid-cols-3'} gap-4 pt-1">
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">موقعیت‌های شغلی بازِ همین امروز</label>
+                    <p class="text-[11px] text-slate-400 mb-1.5">پوزیشن‌هایی که آگهی شده یا در حال مصاحبه‌اند</p>
+                    <input type="number" min="0" data-field="openPositions" value="${esc(d.openPositions)}" placeholder="مثلاً ۳" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">سن قدیمی‌ترین موقعیت باز (روز کاری)</label>
+                    <p class="text-[11px] text-slate-400 mb-1.5">قدیمی‌ترین موقعیت شغلی باز الان چند روز است معطل مانده و بسته نشده است؟</p>
+                    <input type="number" min="0" data-field="oldestOpenDays" value="${esc(d.oldestOpenDays)}" placeholder="مثلاً ۲۵" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">کل استخدام‌شدگان ۶ ماه اخیر تیم شما</label>
+                    <p class="text-[11px] text-slate-400 mb-1.5">افرادی که قرارداد بستند و شروع به کار کردند</p>
+                    <input type="number" min="0" data-field="hiredLast6m" value="${esc(d.hiredLast6m)}" placeholder="مثلاً ۶" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                </div>
+
+                ${renderSourceToggle(d.dataSource)}
+              </div>
+
+              ${isHr ? `
+                <div class="lg:col-span-7 bg-indigo-50/60 rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-4">
+                  <div>
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 mb-1">بخش ویژه دپارتمان HR</span>
+                    <h3 class="text-[14.5px] font-extrabold text-slate-900">آمار مرجع استخدام و خروج ۶ ماه اخیر کل شرکت</h3>
+                    <p class="text-[12px] text-slate-600 mt-0.5">تعداد کل افراد استخدام‌شده، تعداد کل افراد خارج‌شده و تعداد خروجی‌های با سابقه کمتر از ۶ ماه در ۶ ماه گذشته به تفکیک هر دپارتمان:</p>
+                  </div>
+
+                  <div class="bg-white rounded-xl border border-indigo-100 overflow-x-auto">
+                    <table class="w-full text-right text-[12px] min-w-[520px]">
+                      <thead class="bg-indigo-50/70 text-slate-700 border-b border-indigo-100">
+                        <tr>
+                          <th class="py-2.5 px-3 font-bold">دپارتمان / معاونت</th>
+                          <th class="py-2.5 px-2 font-bold w-24 text-center">تعداد استخدام</th>
+                          <th class="py-2.5 px-2 font-bold w-24 text-center">تعداد خروج کل</th>
+                          <th class="py-2.5 px-2 font-bold w-32 text-center leading-snug">خروج با سابقه<br/><span class="text-[10.5px] font-semibold text-rose-700">کمتر از ۶ ماه</span></th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100">
+                        ${HR_REFERENCE_UNITS.map((unit) => `
+                          <tr>
+                            <td class="py-2 px-3 font-bold text-slate-800">${esc(unit)}</td>
+                            <td class="py-1.5 px-2">
+                              <input type="number" min="0" data-hr-dept="${esc(unit)}" value="${esc(d.hrDeptCounts[unit] ?? '')}" placeholder="نفر" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold text-center bg-slate-50/40 focus:bg-white" />
+                            </td>
+                            <td class="py-1.5 px-2">
+                              <input type="number" min="0" data-hr-exit="${esc(unit)}" value="${esc((d.hrExitCounts && d.hrExitCounts[unit]) ?? '')}" placeholder="نفر" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold text-center bg-slate-50/40 focus:bg-white" />
+                            </td>
+                            <td class="py-1.5 px-2">
+                              <input type="number" min="0" data-hr-under6m="${esc(unit)}" value="${esc((d.hrExitUnder6mCounts && d.hrExitUnder6mCounts[unit]) ?? '')}" placeholder="نفر" class="tabular w-full border border-rose-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold text-center bg-rose-50/30 focus:bg-white" />
+                            </td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        if (step === 2) {
+          return `
+            <!-- Full-Width 5 Samples Card + Hiring Summary Pain -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">تا ۵ استخدام اخیر دپارتمان شما (بدون نیاز به تاریخ)</h3>
+                <p class="text-[12px] text-slate-500 mt-1">هر تعداد نیرو که در ۶ ماه اخیر جذب کرده‌اید (حتی ۲ یا ۳ نفر) را بزنید؛ فقط <strong>جمع کل روز کاری</strong> از شروع نیاز تا شروع به کار و مهم‌ترین جای معطلی را انتخاب کنید.</p>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-[12.5px]">
+                  <thead class="text-[11.5px] text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="pb-2.5 font-bold">عنوان شغل</th>
+                      <th class="pb-2.5 font-bold w-40">جمع کل (روز کاری)</th>
+                      <th class="pb-2.5 font-bold w-80">بیشترین جای معطلی این پرونده</th>
+                      <th class="pb-2.5 w-8"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/80 text-slate-400">
+                      <td class="py-2.5 px-1.5 font-medium">مثال: کارشناس پشتیبانی</td>
+                      <td class="py-2.5 px-1.5 tabular">۲۲ روز</td>
+                      <td class="py-2.5 px-1.5">دوره کارآموزی/ آزمایشی</td>
+                      <td></td>
+                    </tr>
+                    ${d.cases.map((c, idx) => `
+                      <tr class="align-top">
+                        <td class="py-2 pl-2"><input type="text" data-case-idx="${idx}" data-case-key="title" value="${esc(c.title)}" placeholder="استخدام ${toFa(idx+1)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px]" /></td>
+                        <td class="py-2 pl-2"><input type="number" min="0" data-case-idx="${idx}" data-case-key="totalDays" value="${esc(c.totalDays)}" placeholder="مثلاً ۲۰" class="tabular w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px] font-bold" /></td>
+                        <td class="py-2 pl-2 space-y-1.5">
+                          <select data-case-idx="${idx}" data-case-key="bottleneck" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[12px] bg-white font-semibold">
+                            <option value="">— انتخاب کنید —</option>
+                            ${HIRING_BOTTLENECKS.map((b) => `<option value="${esc(b)}" ${c.bottleneck === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+                          </select>
+                          ${c.bottleneck === 'سایر' ? `<input type="text" data-case-idx="${idx}" data-case-key="bottleneckOther" value="${esc(c.bottleneckOther || '')}" placeholder="لطفاً توضیح دهید کجا معطل ماند..." class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-[12px] bg-slate-50" />` : ''}
+                        </td>
+                        <td class="py-2 text-center">${d.cases.length > 1 ? `<button type="button" data-del-case="${idx}" class="text-slate-400 hover:text-rose-600 p-1 text-base leading-none">&times;</button>` : ''}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${d.cases.length < 5 ? `<button type="button" data-add-case="1" class="text-[12px] font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3.5 py-2 rounded-xl transition-colors">+ افزودن استخدام بعدی (تا ۵ مورد)</button>` : ''}
+
+              <div class="pt-4 border-t border-slate-100 space-y-1.5">
+                <label class="block text-[13px] font-bold text-slate-800">در یک جمع‌بندی، بزرگ‌ترین گیر یا معطلی در جذب و استخدام نیروی جدید چیست؟ (اختیاری)</label>
+                <textarea rows="2" data-field="hiringMainPain" placeholder="در یک یا دو جمله کوتاه بنویسید..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[12.5px] resize-none">${esc(d.hiringMainPain || '')}</textarea>
+              </div>
+            </div>
+
+            <!-- Full-Width Aligned Wait Buckets Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <div class="mb-2">
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">بازه معطلی معمول در هر مرحله</h3>
+                <p class="text-[12px] text-slate-500 mt-0.5">کار در هر کدام از این ۳ مرحله معمولاً چقدر معطل می‌ماند؟ (فقط کلیک کنید)</p>
+              </div>
+              ${renderWaitBucketRow('stageWaits.screening', d.stageWaits.screening, '۱. دریافت و غربال رزومه')}
+              ${renderWaitBucketRow('stageWaits.interview', d.stageWaits.interview, '۲. هماهنگی و مصاحبه تخصصی')}
+              ${renderWaitBucketRow('stageWaits.contract', d.stageWaits.contract, '۳. توافق همکاری و عقد قرارداد')}
+            </div>
+          `;
+        }
+
+        // Step 3: Conversion, 3-point & Onboarding Internal Customer Experience (2 questions)
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Right: Hiring conversion & internship -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+              ${renderOutOf10Pills('interviewToAccept', d.interviewToAccept, '۱. از هر ۱۰ نفری که به مصاحبه تخصصی می‌رسند، معمولاً چند نفر قبول می‌شوند و پیشنهاد کار را می‌پذیرند؟')}
+              <div class="border-t border-slate-100 pt-4">
+                ${renderOutOf10Pills('reworkOutOf10', d.reworkOutOf10, '۲. از هر ۱۰ بار درخواست جذب، تقریباً چند بار رزومه‌های اولیه متناسب نبوده و مجبور به غربالگری مجدد شدید؟')}
+              </div>
+
+              <div class="border-t border-slate-100 pt-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[13px] font-bold text-slate-800">۳. آیا نیروهای جدید تیم شما قبل از قرارداد، دوره کارآموزی/ آزمایشی دارند؟</span>
+                  <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+                    <button type="button" data-toggle-intern="yes" class="px-3.5 py-1 rounded-lg text-[12px] font-bold ${d.hasInternship === 'yes' ? 'bg-slate-900 text-white' : 'text-slate-600'}">بله</button>
+                    <button type="button" data-toggle-intern="no" class="px-3.5 py-1 rounded-lg text-[12px] font-bold ${d.hasInternship !== 'yes' ? 'bg-slate-900 text-white' : 'text-slate-600'}">خیر</button>
+                  </div>
+                </div>
+                ${d.hasInternship === 'yes' ? `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3.5">
+                    <div>
+                      <label class="block text-[12px] font-bold text-slate-700 mb-1">مدت معمول دوره کارآموزی/ آزمایشی چند روز کاری است؟</label>
+                      <input type="number" min="1" data-field="internDays" value="${esc(d.internDays)}" placeholder="مثلاً ۱۵ یا ۳۰ روز" class="tabular w-48 border border-slate-200 rounded-xl px-3 py-2 bg-white text-[13px] font-bold" />
+                    </div>
+                    ${renderOutOf10Pills('internToHire', d.internToHire, 'از هر ۱۰ نفر ورودی به دوره کارآموزی/ آزمایشی، تقریباً چند نفر قبول و استخدام می‌شوند؟')}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Left: Onboarding Internal Customer Experience (2 Questions) -->
+            <div class="lg:col-span-6 bg-emerald-50/50 rounded-2xl border border-emerald-200 p-5 shadow-sm space-y-5">
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">تجربه شما از شروع به کار نیروی جدید (فقط ۲ سوال)</span>
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">وضعیت آمادگی ۵ واحد پشتیبان در روز اول حضور نیرو</h3>
+              </div>
+
+              <div class="space-y-2.5">
+                <label class="block text-[13px] font-bold text-slate-800">۱. در ۵ نیروی جدید آخر تیم شما، در روز اول کاری کدام موارد هنوز آماده نبود؟ <span class="text-[11.5px] font-normal text-slate-500">(چند مورد قابل انتخاب است)</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${ONBOARDING_DAY1_ITEMS.map((item) => {
+                    const active = (d.day1NotReady || []).includes(item.id);
+                    return `
+                      <button type="button" data-toggle-day1="${item.id}" class="check-pill px-3.5 py-2.5 rounded-xl border text-right text-[12.5px] font-semibold flex items-center gap-2 ${active ? 'active' : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'}">
+                        <span class="w-4 h-4 rounded border flex items-center justify-center text-[11px] shrink-0 ${active ? 'bg-white text-slate-900 border-white' : 'border-slate-300'}">${active ? '✓' : ''}</span>
+                        <span>${item.label}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-emerald-200/70">
+                <label class="block text-[13px] font-bold text-slate-800 mb-1.5">۲. معمولاً چند روز کاری پس از روز اول طول کشید تا هر ۵ مورد کامل شود و نیرو بدون معطلی کارش را شروع کند؟</label>
+                <input type="number" min="0" step="any" data-field="daysAfterDay1ToComplete" value="${esc(d.daysAfterDay1ToComplete)}" placeholder="مثلاً ۳ روز (اگر همان روز اول آماده بود، ۰ بزنید)" class="tabular w-full sm:w-64 border border-slate-200 rounded-xl px-3.5 py-2 bg-white text-[13.5px] font-bold" />
+              </div>
+
+              <div class="pt-2 border-t border-emerald-200/70">
+                <label class="block text-[12.5px] font-bold text-slate-800 mb-1.5">بزرگ‌ترین گیر یا معطلی در شروع به کار نیروهای جدید تیم شما (آنبوردینگ نیرو) چیست؟ (اختیاری)</label>
+                <textarea rows="2" data-field="mainPain" placeholder="در یک جمله کوتاه بنویسید..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 bg-white text-[12.5px] resize-none">${esc(d.mainPain)}</textarea>
+              </div>
+            </div>
+          </div>
+
+          ${renderThreePointBlock('۴. زمان‌برترین بخش جذب (از شروع بررسی رزومه تا اتمام مصاحبه تخصصی)', 'برای درک نوسان کار، حدوداً در این ۳ حالت چقدر زمان می‌برد؟', d, 'روز کاری', false)}
+        `;
+      }
+
+      /* ==================== FORM 2: ONBOARDING (5 SUPPORT UNITS — 2 STEPS) ==================== */
+      function renderOnboardingStep(d, step) {
+        if (step === 1) {
+          const isItOrCrm = d.unitId === 'it' || d.unitId === 'crm';
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                  <div class="md:col-span-8">
+                    <label class="block text-[13px] font-bold text-slate-800 mb-1.5">واحد ارائه‌دهنده خدمت <span class="text-rose-600">*</span></label>
+                    <select data-field="unitId" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px] bg-white font-bold text-slate-900">
+                      <option value="">— واحد خود را انتخاب کنید —</option>
+                      ${ONBOARDING_UNITS.map((u) => `<option value="${u.id}" ${d.unitId === u.id ? 'selected' : ''}>${esc(u.label)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="md:col-span-4">
+                    <label class="block text-[13px] font-bold text-slate-800 mb-1.5">نام شما (اختیاری)</label>
+                    <input type="text" data-field="respondent" value="${esc(d.respondent)}" placeholder="نام و نام خانوادگی" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">همین امروز چند پرونده ورود نیروی جدید روی میز واحد شما باز است؟</label>
+                    <p class="text-[11px] text-slate-400 mb-1.5">مواردی که هنوز کار واحد شما برایشان تمام نشده</p>
+                    <input type="number" min="0" data-field="openNow" value="${esc(d.openNow)}" placeholder="مثلاً ۲" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">در ۶ ماه گذشته جمعاً برای چند نیروی جدید این خدمت را انجام دادید؟</label>
+                    <p class="text-[11px] text-slate-400 mb-1.5">تعداد کل نیروهای جدید خدمت‌گرفته از واحد شما</p>
+                    <input type="number" min="0" data-field="servedLast6m" value="${esc(d.servedLast6m)}" placeholder="مثلاً ۱۸" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-[13px] font-bold text-slate-800">آیا الان چک‌لیست ثابت و مکتوبی برای کارهای ورود نیرو دارید؟</span>
+                  <select data-field="hasChecklist" class="border border-slate-200 rounded-xl px-3.5 py-2 text-[12.5px] font-semibold bg-white">
+                    <option value="no" ${d.hasChecklist === 'no' ? 'selected' : ''}>خیر، موردی و شفاهی است</option>
+                    <option value="partial" ${d.hasChecklist === 'partial' ? 'selected' : ''}>ناقص است / فقط بخشی را پوشش می‌دهد</option>
+                    <option value="yes" ${d.hasChecklist === 'yes' ? 'selected' : ''}>بله، چک‌لیست کامل داریم</option>
+                  </select>
+                </div>
+
+                ${renderSourceToggle(d.dataSource)}
+              </div>
+
+              <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+                ${renderOutOf10Pills('lateNoticeOutOf10', d.lateNoticeOutOf10, 'کیفیت ورودی کار: از هر ۱۰ نیروی جدید، تقریباً چند بار دیرتر از ۲۴ ساعت قبل از حضور (یا پس از حضور نیرو) یا با اطلاعات ناقص به واحد شما اطلاع دادند؟')}
+
+                ${isItOrCrm ? `
+                  <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-3.5">
+                    <div class="text-[12.5px] font-extrabold text-rose-900">سوالات اختصاصی واحد IT و CRM (خروج نیرو / آفبوردینگ):</div>
+                    <div class="space-y-1.5">
+                      <label class="block text-[12px] font-bold text-slate-800 leading-relaxed">۱. در ۶ ماه اخیر تقریباً چند نفر شرکت را ترک کرده‌اند و خدمت آفبوردینگ ارائه کرده‌اید؟</label>
+                      <input type="number" min="0" data-field="offboardTotalCount" value="${esc(d.offboardTotalCount || '')}" placeholder="مثلاً ۱۰ نفر" class="tabular w-44 border border-rose-200 rounded-xl px-3 py-2 bg-white text-[13.5px] font-bold" />
+                    </div>
+                    <div class="space-y-1.5 pt-2 border-t border-rose-200/70">
+                      <label class="block text-[12px] font-bold text-slate-800 leading-relaxed">۲. از این تعداد آفبوردینگ، تقریباً چند نفر شرکت را ترک کرده‌اند که اطلاع‌رسانی برای بستن دسترسی‌هایشان از سوی واحد HR یا دپارتمان‌ها دیر انجام شده یا اصلاً اعلام نشده است؟</label>
+                      <input type="number" min="0" data-field="offboardDelayCount" value="${esc(d.offboardDelayCount || '')}" placeholder="مثلاً ۴ نفر" class="tabular w-44 border border-rose-200 rounded-xl px-3 py-2 bg-white text-[13.5px] font-bold" />
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        // Step 2: نحوه پاسخگویی واحد شما
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            ${renderWaitBucketRow('localWaitBucket', d.localWaitBucket, 'معمولاً از لحظه دریافت درخواست/تیکت تا تحویل کامل خدمت واحد شما چقدر طول می‌کشد؟')}
+          </div>
+
+          ${renderThreePointBlock('بازه زمان تحویل کار در واحد شما (از دریافت خبر/تیکت تا تکمیل)', 'در ۳ حالت سریع‌ترین، معمول‌ترین و بدترین حالت چقدر طول می‌کشد؟', d, 'روز کاری', true)}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div>
+                <h3 class="text-[14px] font-extrabold text-slate-900">تا ۳ مورد اخیر ورود نیرو (اختیاری — بدون تاریخ)</h3>
+                <p class="text-[12px] text-slate-500 mt-0.5">اگر ۳ مورد اخیر را در ذهن یا کارتابل دارید، فقط نام واحد متقاضی، مدت تحویل و علت تأخیر را ثبت کنید.</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-[12.5px]">
+                  <thead class="text-[11px] text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="pb-2 font-bold">واحد متقاضی</th>
+                      <th class="pb-2 font-bold w-32">مدت تحویل (روز)</th>
+                      <th class="pb-2 font-bold w-80">علت تأخیر (در صورت وجود)</th>
+                      <th class="pb-2 w-7"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/80 text-slate-400">
+                      <td class="py-2 px-1.5">مثال: پشتیبانی عمومی</td>
+                      <td class="py-2 px-1.5 tabular">۲ روز</td>
+                      <td class="py-2 px-1.5">عدم اطلاع‌رسانی به‌موقع قبل از ورود نیرو</td>
+                      <td></td>
+                    </tr>
+                    ${d.cases.map((c, idx) => `
+                      <tr class="align-top">
+                        <td class="py-2 pl-2"><input type="text" data-case-idx="${idx}" data-case-key="dept" value="${esc(c.dept)}" placeholder="مورد ${toFa(idx+1)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px]" /></td>
+                        <td class="py-2 pl-2"><input type="number" min="0" step="any" data-case-idx="${idx}" data-case-key="totalDays" value="${esc(c.totalDays)}" placeholder="روز" class="tabular w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px] font-bold" /></td>
+                        <td class="py-2 pl-2 space-y-1.5">
+                          <select data-case-idx="${idx}" data-case-key="delayReason" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[12px] bg-white font-semibold">
+                            <option value="">— بدون تأخیر / انتخاب علت —</option>
+                            ${ONBOARDING_DELAY_REASONS.map((r) => `<option value="${esc(r)}" ${c.delayReason === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+                          </select>
+                          ${c.delayReason === 'سایر' ? `<input type="text" data-case-idx="${idx}" data-case-key="delayReasonOther" value="${esc(c.delayReasonOther || '')}" placeholder="لطفاً علت تأخیر را بنویسید..." class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-[12px] bg-slate-50" />` : ''}
+                        </td>
+                        <td class="py-2 text-center">${d.cases.length > 1 ? `<button type="button" data-del-case="${idx}" class="text-slate-400 hover:text-rose-600 p-1 text-base leading-none">&times;</button>` : ''}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              ${d.cases.length < 3 ? `<button type="button" data-add-case="1" class="text-[12px] font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-xl">+ افزودن مورد بعدی (تا ۳ مورد)</button>` : ''}
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-2">
+              <label class="block text-[13.5px] font-extrabold text-slate-900">بزرگ‌ترین گیر یا ناهماهنگی تکراری در ورود نیروی جدید از دید واحد شما چیست؟ (اختیاری)</label>
+              <textarea rows="5" data-field="mainPain" placeholder="در یک یا دو جمله بنویسید..." class="w-full flex-1 border border-slate-200 rounded-xl px-3.5 py-2.5 text-[12.5px] resize-none">${esc(d.mainPain)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==================== FORM 3: ADMIN BUY (DUAL FLOW: PETTY CASH vs OFFICIAL >10M) ==================== */
+      function renderAdminBuyStep(d, step) {
+        if (step === 1) {
+          return `
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-[12.5px] font-bold flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded-lg bg-amber-200/80 text-amber-950 text-[11px] shrink-0">نکته مهم</span>
+              <span>لطفاً خریدهای خردِ تنخواه زیر ۱۰ میلیون را با خریدهای رسمی بالای ۱۰ میلیون در Nenus مخلوط نکنید؛ در زیر هر کدام کادر جداگانه دارند.</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Card A: Petty Cash (< 10M) -->
+              <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-emerald-200 p-5 shadow-sm space-y-4">
+                <div class="border-b border-emerald-100 pb-3">
+                  <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 mb-1">بخش الف — اختیار کامل واحد اداری</span>
+                  <h3 class="text-[15px] font-extrabold text-slate-900">خریدهای خرد زیر ۱۰ میلیون (تنخواه هفتگی)</h3>
+                </div>
+
+                <div>
+                  <label class="block text-[12.5px] font-bold text-slate-800 mb-1">۱. به‌طور متوسط چند خرید / فاکتور در هفته از محل تنخواه اداری انجام می‌شود؟</label>
+                  <input type="number" min="0" data-field="pettyWeeklyCount" value="${esc(d.pettyWeeklyCount)}" placeholder="مثلاً ۱۲ مورد در هفته" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[13.5px] font-bold" />
+                </div>
+
+                <div class="pt-1">
+                  ${renderOutOf10Pills('pettyDelayOutOf10', d.pettyDelayOutOf10, '۲. از هر ۱۰ هفته، تقریباً چند هفته تسویه یا شارژ مجدد تنخواه در واحد مالی با تأخیر یا برگشت فاکتور مواجه می‌شود؟')}
+                </div>
+
+                <div class="pt-1">
+                  <label class="block text-[12.5px] font-bold text-slate-800 mb-1">۳. جمع‌آوری فاکتورها، ثبت و تسویه هفتگی تنخواه حدوداً چند ساعت در هفته وقت می‌گیرد؟</label>
+                  <input type="number" min="0" step="any" data-field="pettyWeeklyHours" value="${esc(d.pettyWeeklyHours)}" placeholder="مثلاً ۴ ساعت در هفته" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[13.5px] font-bold" />
+                </div>
+              </div>
+
+              <!-- Card B: Official Procurement (> 10M in Nenus) -->
+              <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-slate-200 p-5 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 mb-1">بخش ب — فقط درخواست‌های رسمی در Nenus (بدون تنخواه)</span>
+                    <h3 class="text-[15px] font-extrabold text-slate-900">خریدهای رسمی بالای ۱۰ میلیون تومان</h3>
+                  </div>
+                  <input type="text" data-field="respondent" value="${esc(d.respondent)}" placeholder="نام شما (اختیاری)" class="w-48 border border-slate-200 rounded-xl px-3 py-1.5 text-[12.5px]" />
+                </div>
+
+                <!-- Real 6-month counts -->
+                <div class="space-y-2">
+                  <div class="text-[13px] font-extrabold text-slate-900">۱. تعداد واقعی خریدهای رسمی در ۶ ماه اخیر (از Nenus — نیاز به درصدگیری نیست):</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <label class="block text-[11.5px] font-bold text-slate-700 mb-1">۱۰ تا ۵۰ میلیون تومان</label>
+                      <p class="text-[10.5px] text-slate-400 mb-1.5">نیازمند تأیید مدیرعامل کسرا</p>
+                      <input type="number" min="0" data-field="count10to50" value="${esc(d.count10to50)}" placeholder="تعداد مورد" class="tabular w-full border border-slate-200 rounded-lg px-3 py-1.5 bg-white text-[13.5px] font-bold" />
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <label class="block text-[11.5px] font-bold text-slate-700 mb-1">بالای ۵۰ میلیون تومان</label>
+                      <p class="text-[10.5px] text-slate-400 mb-1.5">تأیید مدیر هولدینگ</p>
+                      <input type="number" min="0" data-field="countOver50" value="${esc(d.countOver50)}" placeholder="تعداد مورد" class="tabular w-full border border-slate-200 rounded-lg px-3 py-1.5 bg-white text-[13.5px] font-bold" />
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <label class="block text-[11.5px] font-bold text-slate-700 mb-1">لغو یا رد نهایی‌شده</label>
+                      <p class="text-[10.5px] text-slate-400 mb-1.5">مواردی که خرید نشدند</p>
+                      <input type="number" min="0" data-field="countCancelled" value="${esc(d.countCancelled)}" placeholder="تعداد مورد" class="tabular w-full border border-slate-200 rounded-lg px-3 py-1.5 bg-white text-[13.5px] font-bold" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Status Today -->
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                  <div class="text-[13px] font-extrabold text-slate-900">۲. وضعیت کارتابل همین امروز (فقط بالای ۱۰ میلیون):</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[12px] font-bold text-slate-700 mb-1">کل درخواست‌های بازِ بالای ۱۰ میلیون همین الان</label>
+                      <input type="number" min="0" data-field="openOfficialNow" value="${esc(d.openOfficialNow)}" placeholder="مثلاً ۷" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                    </div>
+                    <div>
+                      <label class="block text-[12px] font-bold text-slate-700 mb-1">قدیمی‌ترین مورد باز چند روز است معطل مانده؟ (روز کاری)</label>
+                      <input type="number" min="0" data-field="oldestOpenDays" value="${esc(d.oldestOpenDays)}" placeholder="مثلاً ۱۸" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                    </div>
+                  </div>
+                  <div class="pt-1 space-y-2">
+                    <div class="text-[12px] font-bold text-slate-700">این موارد باز همین الان کجا متوقف شده‌اند؟</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">نزد مدیرعامل کسرا</label>
+                        <input type="number" min="0" data-field="wipAtCeo" value="${esc(d.wipAtCeo)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2.5 py-1.5 text-[12.5px] font-bold" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">نزد مدیر هولدینگ</label>
+                        <input type="number" min="0" data-field="wipAtHolding" value="${esc(d.wipAtHolding)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2.5 py-1.5 text-[12.5px] font-bold" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">صف پرداخت مالی</label>
+                        <input type="number" min="0" data-field="wipAtFinance" value="${esc(d.wipAtFinance)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2.5 py-1.5 text-[12.5px] font-bold" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">استعلام و خرید</label>
+                        <input type="number" min="0" data-field="wipAtSourcing" value="${esc(d.wipAtSourcing)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2.5 py-1.5 text-[12.5px] font-bold" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                ${renderSourceToggle(d.dataSource)}
+              </div>
+            </div>
+          `;
+        }
+
+        if (step === 2) {
+          return `
+            <!-- Full-Width 5 Samples Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+              <div>
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">تا ۵ خرید رسمی اخیر بالای ۱۰ میلیون (بدون نیاز به تاریخ)</h3>
+                <p class="text-[12px] text-slate-500 mt-1">ترجیحاً ترکیبی از ۱۰–۵۰ میلیون و بالای ۵۰ میلیون؛ فقط <strong>جمع کل روز کاری</strong> از ثبت در Nenus تا تحویل و بیشترین جای معطلی را بزنید.</p>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-[12.5px]">
+                  <thead class="text-[11px] text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="pb-2.5 font-bold">شرح قلم اداری</th>
+                      <th class="pb-2.5 font-bold w-36">بازه مبلغی</th>
+                      <th class="pb-2.5 font-bold w-32">جمع روز کاری</th>
+                      <th class="pb-2.5 font-bold w-64">بیشترین جای معطلی</th>
+                      <th class="pb-2.5 w-7"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/80 text-slate-400">
+                      <td class="py-2.5 px-1.5">مثال: خرید ۶ صندلی اداری</td>
+                      <td class="py-2.5 px-1.5">۱۰ تا ۵۰ میلیون</td>
+                      <td class="py-2.5 px-1.5 tabular">۱۱ روز</td>
+                      <td class="py-2.5 px-1.5">تأیید مدیرعامل کسرا</td>
+                      <td></td>
+                    </tr>
+                    ${d.cases.map((c, idx) => `
+                      <tr>
+                        <td class="py-2 pl-2"><input type="text" data-case-idx="${idx}" data-case-key="title" value="${esc(c.title)}" placeholder="خرید ${toFa(idx+1)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px]" /></td>
+                        <td class="py-2 pl-2">
+                          <select data-case-idx="${idx}" data-case-key="tier" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[12px] bg-white font-semibold">
+                            <option value="10to50" ${c.tier !== 'over50' ? 'selected' : ''}>۱۰ تا ۵۰م</option>
+                            <option value="over50" ${c.tier === 'over50' ? 'selected' : ''}>بالای ۵۰م</option>
+                          </select>
+                        </td>
+                        <td class="py-2 pl-2"><input type="number" min="0" data-case-idx="${idx}" data-case-key="totalDays" value="${esc(c.totalDays)}" placeholder="روز" class="tabular w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px] font-bold" /></td>
+                        <td class="py-2 pl-2">
+                          <select data-case-idx="${idx}" data-case-key="bottleneck" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[12px] bg-white font-semibold">
+                            <option value="">— انتخاب —</option>
+                            ${ADMIN_BUY_BOTTLENECKS.map((b) => `<option value="${esc(b)}" ${c.bottleneck === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-2 text-center">${d.cases.length > 1 ? `<button type="button" data-del-case="${idx}" class="text-slate-400 hover:text-rose-600 p-1 text-base leading-none">&times;</button>` : ''}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${d.cases.length < 5 ? `<button type="button" data-add-case="1" class="text-[12px] font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3.5 py-2 rounded-xl">+ افزودن خرید بعدی (تا ۵ مورد)</button>` : ''}
+            </div>
+
+            <!-- Full-Width Aligned Wait Buckets Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <div class="mb-2">
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">بازه معطلی معمول در هر مرحله</h3>
+                <p class="text-[12px] text-slate-500 mt-0.5">یک خرید بالای ۱۰ میلیون در هر ایستگاه معمولاً چقدر می‌ماند؟ (فقط کلیک کنید)</p>
+              </div>
+              ${renderWaitBucketRow('stageWaits.ceoApprove', d.stageWaits.ceoApprove, '۱. تأیید مدیرعامل کسرا')}
+              ${renderWaitBucketRow('stageWaits.holdingApprove', d.stageWaits.holdingApprove, '۲. تأیید مدیر هولدینگ (بالای ۵۰م)')}
+              ${renderWaitBucketRow('stageWaits.financePay', d.stageWaits.financePay, '۳. صف پرداخت هفتگی مالی')}
+              ${renderWaitBucketRow('stageWaits.sourcingDeliver', d.stageWaits.sourcingDeliver, '۴. استعلام و تحویل کالا')}
+            </div>
+          `;
+        }
+
+        // Step 3
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              ${renderOutOf10Pills('reworkOutOf10', d.reworkOutOf10, '۱. از هر ۱۰ درخواست خرید رسمی بالای ۱۰ میلیون در Nenus، تقریباً چند مورد به دلیل نقص استعلام قیمت، نبود پیش‌فاکتور یا ابهام برگشت می‌خورد؟')}
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <label class="block text-[13px] font-bold text-slate-800">۲. بیشترین معطلی یا دوباره‌کاری در خریدهای رسمی کجاست؟ (اختیاری)</label>
+              <textarea rows="3" data-field="mainPain" placeholder="در یک جمله کوتاه بنویسید..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[12.5px] resize-none">${esc(d.mainPain)}</textarea>
+            </div>
+          </div>
+
+          ${renderThreePointBlock('۳. زمان کل یک خرید رسمی بالای ۱۰ میلیون (از ثبت در Nenus تا تحویل)', 'با در نظر گرفتن صف امضاها و پرداخت هفتگی مالی:', d, 'روز کاری', false)}
+        `;
+      }
+
+      /* ==================== FORM 4: IT BUY ==================== */
+      function renderItBuyStep(d, step) {
+        if (step === 1) {
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Live Nenus IT Status -->
+              <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-[15px] font-extrabold text-slate-900">۱. وضعیت کارتابل خرید IT در Nenus (همین امروز)</h3>
+                    <p class="text-[12px] text-slate-500 mt-0.5">فقط به درخواست‌های بازِ همین لحظه نگاه کنید</p>
+                  </div>
+                  <input type="text" data-field="respondent" value="${esc(d.respondent)}" placeholder="نام شما (اختیاری)" class="w-48 border border-slate-200 rounded-xl px-3 py-1.5 text-[12.5px]" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">کل درخواست‌های خرید IT بازِ همین امروز</label>
+                    <input type="number" min="0" data-field="openNow" value="${esc(d.openNow)}" placeholder="مثلاً ۶" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[12.5px] font-bold text-slate-800 mb-1">قدیمی‌ترین مورد باز چند روز است معطل مانده؟ (روز کاری)</label>
+                    <input type="number" min="0" data-field="oldestOpenDays" value="${esc(d.oldestOpenDays)}" placeholder="مثلاً ۱۴" class="tabular w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[14px] font-bold" />
+                  </div>
+                </div>
+
+                <div class="pt-1">
+                  <div class="text-[12px] font-bold text-slate-700 mb-2">این موارد باز همین الان کجا متوقف شده‌اند؟ (اختیاری ولی بسیار راهگشا)</div>
+                  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <div><label class="block text-[10.5px] font-semibold text-slate-600 mb-1">مدیرعامل کسرا</label><input type="number" min="0" data-field="wipAtCeo" value="${esc(d.wipAtCeo)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold" /></div>
+                    <div><label class="block text-[10.5px] font-semibold text-slate-600 mb-1">مدیر هولدینگ</label><input type="number" min="0" data-field="wipAtHolding" value="${esc(d.wipAtHolding)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold" /></div>
+                    <div><label class="block text-[10.5px] font-semibold text-slate-600 mb-1">صف پرداخت مالی</label><input type="number" min="0" data-field="wipAtFinance" value="${esc(d.wipAtFinance)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold" /></div>
+                    <div><label class="block text-[10.5px] font-semibold text-slate-600 mb-1">استعلام و خرید</label><input type="number" min="0" data-field="wipAtSourcing" value="${esc(d.wipAtSourcing)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold" /></div>
+                    <div><label class="block text-[10.5px] font-semibold text-slate-600 mb-1">تحویل و کد اموال</label><input type="number" min="0" data-field="wipAtAssetCode" value="${esc(d.wipAtAssetCode)}" placeholder="تعداد" class="tabular w-full border border-slate-200 rounded-lg px-2 py-1.5 text-[12.5px] font-bold" /></div>
+                  </div>
+                </div>
+
+                ${renderSourceToggle(d.dataSource)}
+              </div>
+
+              <!-- Real 6-Month Counts -->
+              <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                  <h3 class="text-[15px] font-extrabold text-slate-900">۲. تعداد واقعی خریدهای IT در ۶ ماه اخیر</h3>
+                  <p class="text-[12px] text-slate-500 mt-0.5">تعداد تقریبی یا دقیق هر دسته را بنویسید (نیازی به محاسبه درصد نیست)</p>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[12.5px] font-bold text-slate-800">اقلام خرد و مصرفی IT</div>
+                      <div class="text-[11px] text-slate-500">موس، کیبورد، کابل، تبدیل...</div>
+                    </div>
+                    <input type="number" min="0" data-field="countConsumable" value="${esc(d.countConsumable)}" placeholder="تعداد" class="tabular w-28 border border-slate-200 rounded-xl px-3 py-2 bg-white text-[13.5px] font-bold" />
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[12.5px] font-bold text-slate-800">اقلام اموالی و تجهیزاتی IT</div>
+                      <div class="text-[11px] text-slate-500">لپ‌تاپ، مانیتور، سرور، تجهیزات شبکه...</div>
+                    </div>
+                    <input type="number" min="0" data-field="countAsset" value="${esc(d.countAsset)}" placeholder="تعداد" class="tabular w-28 border border-slate-200 rounded-xl px-3 py-2 bg-white text-[13.5px] font-bold" />
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[12.5px] font-bold text-slate-800">درخواست‌های لغو یا رد نهایی‌شده</div>
+                      <div class="text-[11px] text-slate-500">مواردی که در نهایت خرید نشدند</div>
+                    </div>
+                    <input type="number" min="0" data-field="countCancelled" value="${esc(d.countCancelled)}" placeholder="تعداد" class="tabular w-28 border border-slate-200 rounded-xl px-3 py-2 bg-white text-[13.5px] font-bold" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (step === 2) {
+          return `
+            <!-- Full-Width 5 Samples Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+              <div>
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">تا ۵ خرید اخیر اقلام IT (بدون نیاز به تاریخ)</h3>
+                <p class="text-[12px] text-slate-500 mt-1">فقط <strong>جمع کل روز کاری</strong> از ثبت در Nenus تا تحویل و ثبت کد اموال و مهم‌ترین جای معطلی را انتخاب کنید.</p>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-[12.5px]">
+                  <thead class="text-[11px] text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="pb-2.5 font-bold">شرح قلم IT</th>
+                      <th class="pb-2.5 font-bold w-32">نوع قلم</th>
+                      <th class="pb-2.5 font-bold w-32">جمع روز کاری</th>
+                      <th class="pb-2.5 font-bold w-64">بیشترین جای معطلی</th>
+                      <th class="pb-2.5 w-7"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/80 text-slate-400">
+                      <td class="py-2.5 px-1.5">مثال: مانیتور ۲۴ اینچ</td>
+                      <td class="py-2.5 px-1.5">اموالی</td>
+                      <td class="py-2.5 px-1.5 tabular">۹ روز</td>
+                      <td class="py-2.5 px-1.5">صف پرداخت مالی</td>
+                      <td></td>
+                    </tr>
+                    ${d.cases.map((c, idx) => `
+                      <tr>
+                        <td class="py-2 pl-2"><input type="text" data-case-idx="${idx}" data-case-key="title" value="${esc(c.title)}" placeholder="خرید ${toFa(idx+1)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px]" /></td>
+                        <td class="py-2 pl-2">
+                          <select data-case-idx="${idx}" data-case-key="kind" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[12px] bg-white font-semibold">
+                            <option value="consumable" ${c.kind !== 'asset' ? 'selected' : ''}>مصرفی</option>
+                            <option value="asset" ${c.kind === 'asset' ? 'selected' : ''}>اموالی</option>
+                          </select>
+                        </td>
+                        <td class="py-2 pl-2"><input type="number" min="0" data-case-idx="${idx}" data-case-key="totalDays" value="${esc(c.totalDays)}" placeholder="روز" class="tabular w-full border border-slate-200 rounded-xl px-3 py-2 text-[12.5px] font-bold" /></td>
+                        <td class="py-2 pl-2">
+                          <select data-case-idx="${idx}" data-case-key="bottleneck" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[12px] bg-white font-semibold">
+                            <option value="">— انتخاب —</option>
+                            ${IT_BUY_BOTTLENECKS.map((b) => `<option value="${esc(b)}" ${c.bottleneck === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-2 text-center">${d.cases.length > 1 ? `<button type="button" data-del-case="${idx}" class="text-slate-400 hover:text-rose-600 p-1 text-base leading-none">&times;</button>` : ''}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${d.cases.length < 5 ? `<button type="button" data-add-case="1" class="text-[12px] font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3.5 py-2 rounded-xl">+ افزودن خرید بعدی (تا ۵ مورد)</button>` : ''}
+            </div>
+
+            <!-- Full-Width Aligned Wait Buckets Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <div class="mb-2">
+                <h3 class="text-[14.5px] font-extrabold text-slate-900">بازه معطلی معمول در هر مرحله</h3>
+                <p class="text-[12px] text-slate-500 mt-0.5">درخواست خرید IT در هر مرحله معمولاً چقدر معطل می‌ماند؟ (فقط کلیک کنید)</p>
+              </div>
+              ${renderWaitBucketRow('stageWaits.mgrApprove', d.stageWaits.mgrApprove, '۱. تأیید مدیران')}
+              ${renderWaitBucketRow('stageWaits.financePay', d.stageWaits.financePay, '۲. صف پرداخت مالی')}
+              ${renderWaitBucketRow('stageWaits.buyDeliver', d.stageWaits.buyDeliver, '۳. استعلام، خرید و تحویل')}
+              ${renderWaitBucketRow('stageWaits.assetCode', d.stageWaits.assetCode, '۴. ثبت کد اموال')}
+            </div>
+          `;
+        }
+
+        // Step 3
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              ${renderOutOf10Pills('reworkOutOf10', d.reworkOutOf10, '۱. از هر ۱۰ درخواست خرید IT در Nenus، تقریباً چند مورد حداقل یک بار به دلیل نقص استعلام قیمت، نبود پیش‌فاکتور یا ابهام برگشت می‌خورد؟')}
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <label class="block text-[13px] font-bold text-slate-800">۲. بیشترین معطلی یا دوباره‌کاری در خرید اقلام IT کجا اتفاق می‌افتد؟ (اختیاری)</label>
+              <textarea rows="3" data-field="mainPain" placeholder="در یک جمله کوتاه بنویسید..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-[12.5px] resize-none">${esc(d.mainPain)}</textarea>
+            </div>
+          </div>
+
+          ${renderThreePointBlock('۳. زمان کل یک خرید IT (از ثبت در Nenus تا تحویل و کد اموال)', 'با در نظر گرفتن صف تأییدها و پرداخت مالی:', d, 'روز کاری', false)}
+        `;
+      }
+
+      /* ==================== EXPORT & SILENT CONSULTANT LEAN MAPPING ==================== */
+      function calcSampleStats(cases, dayKey, bnKey, otherKey) {
+        const valid = (cases || []).filter((c) => c[dayKey] !== '' && c[dayKey] !== null && !isNaN(Number(c[dayKey])));
+        const nums = valid.map((c) => Number(c[dayKey]));
+        const freq = {};
+        (cases || []).forEach((c) => {
+          let b = (c[bnKey] || '').trim();
+          if (b === 'سایر' && otherKey && c[otherKey] && c[otherKey].trim()) {
+            b = 'سایر: ' + c[otherKey].trim();
+          }
+          if (b) freq[b] = (freq[b] || 0) + 1;
+        });
+        return {
+          count: nums.length,
+          avgDays: nums.length ? Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1)) : null,
+          minDays: nums.length ? Math.min(...nums) : null,
+          maxDays: nums.length ? Math.max(...nums) : null,
+          bottleneckFrequency: freq
+        };
+      }
+
+      function calcSplitsPct(countsObj) {
+        const entries = Object.entries(countsObj || {}).map(([k, v]) => [k, Math.max(0, Number(v) || 0)]);
+        const total = entries.reduce((s, [, v]) => s + v, 0);
+        if (total <= 0) return null;
+        const pcts = {};
+        let assigned = 0;
+        entries.forEach(([k, v], idx) => {
+          if (idx === entries.length - 1) {
+            pcts[k] = Math.max(0, 100 - assigned);
+          } else {
+            const p = Math.round((v / total) * 100);
+            pcts[k] = p;
+            assigned += p;
+          }
+        });
+        return { totalCount: total, percentages: pcts };
+      }
+
+      function buildSummaryAndJson() {
+        const d = db[currentRole];
+        const meta = ROLE_META[currentRole];
+        const srcText = d.dataSource === 'system' ? 'از روی سیستم' : 'تخمین تجربی';
+        const lines = [];
+        lines.push('📋 گزارش اطلاعات میدانی کسرا — ' + meta.title);
+        if (d.respondent) lines.push('تکمیل‌کننده: ' + d.respondent);
+        if (currentRole === 'hiring' && d.department) lines.push('دپارتمان: ' + d.department);
+        if (currentRole === 'onboarding' && d.unitId) {
+          const u = ONBOARDING_UNITS.find((x) => x.id === d.unitId);
+          lines.push('واحد پاسخ‌گو: ' + (u ? u.label : d.unitId));
+        }
+        lines.push('منبع اعداد: ' + srcText);
+        lines.push('────────────────────');
+
+        const O = Number(d.pertBest) || 0;
+        const M = Number(d.pertNormal) || 0;
+        const P = Number(d.pertWorst) || 0;
+        const pertE = (O > 0 || M > 0 || P > 0) ? Number(((O + 4 * M + P) / 6).toFixed(1)) : null;
+        const pertUnstable = (M > 0 && P > 3 * M);
+
+        let mapping = {
+          pert: { O: d.pertBest || null, M: d.pertNormal || null, P: d.pertWorst || null, E: pertE, isUnstableMura: pertUnstable }
+        };
+
+        if (currentRole === 'hiring') {
+          const wip = d.openPositions !== '' ? Number(d.openPositions) : null;
+          const thPerWeek = d.hiredLast6m ? Number((Number(d.hiredLast6m) / 26).toFixed(2)) : null;
+          const stats = calcSampleStats(d.cases, 'totalDays', 'bottleneck', 'bottleneckOther');
+          const day1Labels = (d.day1NotReady || []).map((id) => {
+            const it = ONBOARDING_DAY1_ITEMS.find((x) => x.id === id);
+            return it ? it.label : id;
+          });
+
+          lines.push('• موقعیت‌های باز امروز: ' + (d.openPositions !== '' ? toFa(d.openPositions) : '-') + (d.oldestOpenDays ? ' (قدیمی‌ترین: ' + toFa(d.oldestOpenDays) + ' روز کاری)' : ''));
+          lines.push('• استخدام‌شده در ۶ ماه اخیر: ' + (d.hiredLast6m !== '' ? toFa(d.hiredLast6m) + ' نفر' : '-'));
+
+          let hrTurnoverReport = null;
+          if (d.department === 'دپارتمان HR') {
+            const anyFilled = HR_REFERENCE_UNITS.some((u) => {
+              const h = d.hrDeptCounts && d.hrDeptCounts[u];
+              const ex = d.hrExitCounts && d.hrExitCounts[u];
+              const u6 = d.hrExitUnder6mCounts && d.hrExitUnder6mCounts[u];
+              return (h !== '' && h !== undefined) || (ex !== '' && ex !== undefined) || (u6 !== '' && u6 !== undefined);
+            });
+            if (anyFilled) {
+              lines.push('• آمار مرجع ۶ ماهه کل شرکت (HR):');
+              HR_REFERENCE_UNITS.forEach((u) => {
+                const h = d.hrDeptCounts ? d.hrDeptCounts[u] : '';
+                const ex = d.hrExitCounts ? d.hrExitCounts[u] : '';
+                const u6 = d.hrExitUnder6mCounts ? d.hrExitUnder6mCounts[u] : '';
+                if ((h !== '' && h !== undefined) || (ex !== '' && ex !== undefined) || (u6 !== '' && u6 !== undefined)) {
+                  lines.push(`  - ${u}: استخدام ${h !== '' && h !== undefined ? toFa(h) : '-'} | خروج کل ${ex !== '' && ex !== undefined ? toFa(ex) : '-'} | خروج زیر ۶ ماه ${u6 !== '' && u6 !== undefined ? toFa(u6) : '-'}`);
+                }
+              });
+            }
+
+            const totalHiredRef = HR_REFERENCE_UNITS.reduce((s, u) => s + (Number(d.hrDeptCounts && d.hrDeptCounts[u]) || 0), 0);
+            const totalExitedRef = HR_REFERENCE_UNITS.reduce((s, u) => s + (Number(d.hrExitCounts && d.hrExitCounts[u]) || 0), 0);
+            const totalUnder6mRef = HR_REFERENCE_UNITS.reduce((s, u) => s + (Number(d.hrExitUnder6mCounts && d.hrExitUnder6mCounts[u]) || 0), 0);
+            hrTurnoverReport = {
+              hiredByUnit6m: Object.assign({}, d.hrDeptCounts),
+              exitedByUnit6m: Object.assign({}, d.hrExitCounts),
+              exitedUnder6mByUnit6m: Object.assign({}, d.hrExitUnder6mCounts),
+              totalHired6m: totalHiredRef || null,
+              totalExited6m: totalExitedRef || null,
+              totalExitedUnder6m6m: totalUnder6mRef || null,
+              replacementHiringRatioPct: totalHiredRef > 0 ? Number(((totalExitedRef / totalHiredRef) * 100).toFixed(1)) : null,
+              earlyAttritionSharePct: totalExitedRef > 0 ? Number(((totalUnder6mRef / totalExitedRef) * 100).toFixed(1)) : null
+            };
+          }
+
+          const filledCases = d.cases.filter((c) => c.title || c.totalDays || c.bottleneck);
+          if (filledCases.length) {
+            lines.push('• نمونه‌های اخیر جذب:');
+            filledCases.forEach((c, i) => {
+              const bn = c.bottleneck === 'سایر' && c.bottleneckOther ? 'سایر (' + c.bottleneckOther + ')' : (c.bottleneck || '-');
+              lines.push(`  ${toFa(i+1)}. ${c.title || 'مورد'} — ${c.totalDays ? toFa(c.totalDays) + ' روز کاری' : '-'} | معطلی اصلی: ${bn}`);
+            });
+          }
+          if (d.hiringMainPain && d.hiringMainPain.trim()) {
+            lines.push('• جمع‌بندی گلوگاه اصلی جذب و استخدام: ' + d.hiringMainPain.trim());
+          }
+          lines.push(`• بازه معطلی مراحل: غربال (${getBucketLabel(d.stageWaits.screening)}) | مصاحبه (${getBucketLabel(d.stageWaits.interview)}) | توافق و قرارداد (${getBucketLabel(d.stageWaits.contract)})`);
+          if (d.interviewToAccept !== null) lines.push('• پذیرش پس از مصاحبه: ' + toFa(d.interviewToAccept) + ' از ۱۰');
+          if (d.reworkOutOf10 !== null) lines.push('• بازگشت غربالگری رزومه: ' + toFa(d.reworkOutOf10) + ' از ۱۰');
+          if (d.hasInternship === 'yes') {
+            lines.push('• دوره کارآموزی/ آزمایشی: دارد (' + (d.internDays ? toFa(d.internDays) + ' روز' : '-') + ') | تبدیل به استخدام: ' + (d.internToHire !== null ? toFa(d.internToHire) + ' از ۱۰' : '-'));
+          }
+          lines.push('• تجربه روز اول ورود نیرو (۵ واحد پشتیبان): ' + (day1Labels.length ? day1Labels.join('، ') : 'ثبت نشده'));
+          if (d.daysAfterDay1ToComplete !== '') lines.push('• مدت تکمیل موارد ناقص پس از روز اول: ' + toFa(d.daysAfterDay1ToComplete) + ' روز کاری');
+
+          mapping = Object.assign(mapping, {
+            recommendedConfidence: (d.dataSource === 'system' && stats.count >= 3) ? 'sampled' : 'workshop',
+            wip,
+            oldestOpenDays: d.oldestOpenDays ? Number(d.oldestOpenDays) : null,
+            thPerWeek,
+            littleLeadTimeDays: (wip !== null && thPerWeek > 0) ? Number(((wip / thPerWeek) * 5).toFixed(1)) : null,
+            reworkPct: d.reworkOutOf10 !== null ? d.reworkOutOf10 * 10 : null,
+            interviewAcceptPct: d.interviewToAccept !== null ? d.interviewToAccept * 10 : null,
+            stationWaitMidpointsDays: {
+              screening: getBucketMid(d.stageWaits.screening),
+              interview: getBucketMid(d.stageWaits.interview),
+              contract: getBucketMid(d.stageWaits.contract)
+            },
+            sampledCasesStats: stats,
+            hiringMainPain: d.hiringMainPain || '',
+            onboardingCustomerReport: {
+              notReadyOnDay1: d.day1NotReady || [],
+              daysAfterDay1ToComplete: d.daysAfterDay1ToComplete !== '' ? Number(d.daysAfterDay1ToComplete) : null,
+              onboardingMainPain: d.mainPain || ''
+            },
+            hrCompanyReferenceSplits: d.department === 'دپارتمان HR' ? calcSplitsPct(d.hrDeptCounts) : null,
+            hrTurnoverReport
+          });
+        } else if (currentRole === 'onboarding') {
+          const wip = d.openNow !== '' ? Number(d.openNow) : null;
+          const thPerWeek = d.servedLast6m ? Number((Number(d.servedLast6m) / 26).toFixed(2)) : null;
+          const stats = calcSampleStats(d.cases, 'totalDays', 'delayReason', 'delayReasonOther');
+
+          lines.push('• پرونده‌های ورود باز روی میز امروز: ' + (d.openNow !== '' ? toFa(d.openNow) : '-'));
+          lines.push('• نیروهای جدید خدمت‌گرفته در ۶ ماه اخیر: ' + (d.servedLast6m !== '' ? toFa(d.servedLast6m) + ' نفر' : '-'));
+          if (d.lateNoticeOutOf10 !== null) lines.push('• اطلاع‌رسانی دیرهنگام یا ناقص: ' + toFa(d.lateNoticeOutOf10) + ' از ۱۰ مورد');
+          lines.push('• وضعیت چک‌لیست مکتوب: ' + (d.hasChecklist === 'yes' ? 'کامل' : d.hasChecklist === 'partial' ? 'ناقص' : 'ندارد'));
+          if (d.unitId === 'it' || d.unitId === 'crm') {
+            if (d.offboardTotalCount !== '') lines.push('• کل موارد آفبوردینگ انجام‌شده (۶ ماهه): ' + toFa(d.offboardTotalCount) + ' نفر');
+            if (d.offboardDelayCount !== '') lines.push('• آفبوردینگ با اطلاع‌رسانی دیرهنگام یا اعلام‌نشده: ' + toFa(d.offboardDelayCount) + ' نفر');
+          }
+          lines.push('• بازه پاسخ محلی واحد: ' + getBucketLabel(d.localWaitBucket));
+          const filledCases = d.cases.filter((c) => c.dept || c.totalDays || c.delayReason);
+          if (filledCases.length) {
+            lines.push('• موارد اخیر:');
+            filledCases.forEach((c, i) => {
+              const dr = c.delayReason === 'سایر' && c.delayReasonOther ? 'سایر (' + c.delayReasonOther + ')' : (c.delayReason || '');
+              lines.push(`  ${toFa(i+1)}. ${c.dept || 'واحد'} — ${c.totalDays ? toFa(c.totalDays) + ' روز' : '-'}${dr ? ' | علت تأخیر: ' + dr : ''}`);
+            });
+          }
+
+          mapping = Object.assign(mapping, {
+            recommendedConfidence: (d.dataSource === 'system' && stats.count >= 2) ? 'sampled' : 'workshop',
+            unitId: d.unitId,
+            wip,
+            thPerWeek,
+            littleLeadTimeDays: (wip !== null && thPerWeek > 0) ? Number(((wip / thPerWeek) * 5).toFixed(1)) : null,
+            lateNoticeInputDefectPct: d.lateNoticeOutOf10 !== null ? d.lateNoticeOutOf10 * 10 : null,
+            offboardingStats: (d.unitId === 'it' || d.unitId === 'crm') ? {
+              totalOffboarded6m: d.offboardTotalCount !== '' ? Number(d.offboardTotalCount) : null,
+              delayedOrUnannounced6m: d.offboardDelayCount !== '' ? Number(d.offboardDelayCount) : null
+            } : null,
+            localWaitMidpointDays: getBucketMid(d.localWaitBucket),
+            pertUnit: d.pertUnit,
+            sampledCasesStats: stats
+          });
+        } else if (currentRole === 'admin_buy') {
+          const wip = d.openOfficialNow !== '' ? Number(d.openOfficialNow) : null;
+          const splits = calcSplitsPct({ '10to50': d.count10to50, 'over50': d.countOver50, 'cancelled': d.countCancelled });
+          const officialDone6m = (Number(d.count10to50) || 0) + (Number(d.countOver50) || 0);
+          const thPerWeek = officialDone6m > 0 ? Number((officialDone6m / 26).toFixed(2)) : null;
+          const stats = calcSampleStats(d.cases, 'totalDays', 'bottleneck');
+
+          lines.push('▸ بخش الف — تنخواه هفتگی (زیر ۱۰ میلیون):');
+          lines.push('  • میانگین خرید/فاکتور هفتگی: ' + (d.pettyWeeklyCount !== '' ? toFa(d.pettyWeeklyCount) + ' مورد' : '-'));
+          if (d.pettyDelayOutOf10 !== null) lines.push('  • هفته‌های دارای تأخیر یا برگشت تسویه مالی: ' + toFa(d.pettyDelayOutOf10) + ' از ۱۰ هفته');
+          lines.push('  • زمان هفتگی ثبت و تسویه تنخواه: ' + (d.pettyWeeklyHours !== '' ? toFa(d.pettyWeeklyHours) + ' ساعت' : '-'));
+
+          lines.push('▸ بخش ب — خریدهای رسمی بالای ۱۰ میلیون (Nenus):');
+          lines.push(`  • آمار ۶ ماه اخیر: ۱۰ تا ۵۰م (${toFa(d.count10to50 || 0)}) | بالای ۵۰م (${toFa(d.countOver50 || 0)}) | لغو (${toFa(d.countCancelled || 0)})`);
+          lines.push('  • بازِ امروز: ' + (d.openOfficialNow !== '' ? toFa(d.openOfficialNow) : '-') + (d.oldestOpenDays ? ' (قدیمی‌ترین: ' + toFa(d.oldestOpenDays) + ' روز کاری)' : ''));
+          lines.push(`  • محل توقف امروز: مدیرعامل (${toFa(d.wipAtCeo || 0)}) | هولدینگ (${toFa(d.wipAtHolding || 0)}) | مالی (${toFa(d.wipAtFinance || 0)}) | استعلام/خرید (${toFa(d.wipAtSourcing || 0)})`);
+          const filledCases = d.cases.filter((c) => c.title || c.totalDays || c.bottleneck);
+          if (filledCases.length) {
+            lines.push('  • نمونه‌های اخیر بالای ۱۰ میلیون:');
+            filledCases.forEach((c, i) => {
+              const tLbl = c.tier === 'over50' ? 'بالای ۵۰م' : '۱۰ تا ۵۰م';
+              lines.push(`    ${toFa(i+1)}. ${c.title || 'قلم'} (${tLbl}) — ${c.totalDays ? toFa(c.totalDays) + ' روز کاری' : '-'} | معطلی اصلی: ${c.bottleneck || '-'}`);
+            });
+          }
+          lines.push(`  • بازه معطلی ایستگاه‌ها: مدیرعامل (${getBucketLabel(d.stageWaits.ceoApprove)}) | هولدینگ (${getBucketLabel(d.stageWaits.holdingApprove)}) | مالی (${getBucketLabel(d.stageWaits.financePay)}) | خرید/تحویل (${getBucketLabel(d.stageWaits.sourcingDeliver)})`);
+          if (d.reworkOutOf10 !== null) lines.push('  • نرخ برگشت در Nenus: ' + toFa(d.reworkOutOf10) + ' از ۱۰ مورد');
+
+          mapping = Object.assign(mapping, {
+            recommendedConfidence: (d.dataSource === 'system' && stats.count >= 3) ? 'sampled' : 'workshop',
+            pettyCashFlow: {
+              weeklyPurchasesCount: d.pettyWeeklyCount !== '' ? Number(d.pettyWeeklyCount) : null,
+              settlementDelayReworkPct: d.pettyDelayOutOf10 !== null ? d.pettyDelayOutOf10 * 10 : null,
+              weeklyPaperworkHours: d.pettyWeeklyHours !== '' ? Number(d.pettyWeeklyHours) : null
+            },
+            officialProcurementFlow: {
+              wip,
+              wipBreakdown: {
+                ceo: Number(d.wipAtCeo) || 0,
+                holding: Number(d.wipAtHolding) || 0,
+                finance: Number(d.wipAtFinance) || 0,
+                sourcing: Number(d.wipAtSourcing) || 0
+              },
+              oldestOpenDays: d.oldestOpenDays ? Number(d.oldestOpenDays) : null,
+              thPerWeek,
+              littleLeadTimeDays: (wip !== null && thPerWeek > 0) ? Number(((wip / thPerWeek) * 5).toFixed(1)) : null,
+              conditionalSplitsPct: splits,
+              reworkPct: d.reworkOutOf10 !== null ? d.reworkOutOf10 * 10 : null,
+              stationWaitMidpointsDays: {
+                ceoApprove: getBucketMid(d.stageWaits.ceoApprove),
+                holdingApprove: getBucketMid(d.stageWaits.holdingApprove),
+                financePay: getBucketMid(d.stageWaits.financePay),
+                sourcingDeliver: getBucketMid(d.stageWaits.sourcingDeliver)
+              },
+              sampledCasesStats: stats
+            }
+          });
+        } else if (currentRole === 'it_buy') {
+          const wip = d.openNow !== '' ? Number(d.openNow) : null;
+          const splits = calcSplitsPct({ consumable: d.countConsumable, asset: d.countAsset, cancelled: d.countCancelled });
+          const done6m = (Number(d.countConsumable) || 0) + (Number(d.countAsset) || 0);
+          const thPerWeek = done6m > 0 ? Number((done6m / 26).toFixed(2)) : null;
+          const stats = calcSampleStats(d.cases, 'totalDays', 'bottleneck');
+
+          lines.push('• درخواست‌های خرید IT باز امروز: ' + (d.openNow !== '' ? toFa(d.openNow) : '-') + (d.oldestOpenDays ? ' (قدیمی‌ترین: ' + toFa(d.oldestOpenDays) + ' روز کاری)' : ''));
+          lines.push(`• محل توقف امروز: مدیرعامل (${toFa(d.wipAtCeo || 0)}) | هولدینگ (${toFa(d.wipAtHolding || 0)}) | مالی (${toFa(d.wipAtFinance || 0)}) | استعلام (${toFa(d.wipAtSourcing || 0)}) | کد اموال (${toFa(d.wipAtAssetCode || 0)})`);
+          lines.push(`• آمار ۶ ماه اخیر: مصرفی (${toFa(d.countConsumable || 0)}) | اموالی (${toFa(d.countAsset || 0)}) | لغو (${toFa(d.countCancelled || 0)})`);
+          const filledCases = d.cases.filter((c) => c.title || c.totalDays || c.bottleneck);
+          if (filledCases.length) {
+            lines.push('• نمونه‌های اخیر خرید IT:');
+            filledCases.forEach((c, i) => {
+              const kLbl = c.kind === 'asset' ? 'اموالی' : 'مصرفی';
+              lines.push(`  ${toFa(i+1)}. ${c.title || 'قلم'} (${kLbl}) — ${c.totalDays ? toFa(c.totalDays) + ' روز کاری' : '-'} | معطلی اصلی: ${c.bottleneck || '-'}`);
+            });
+          }
+          lines.push(`• بازه معطلی ایستگاه‌ها: تأیید مدیران (${getBucketLabel(d.stageWaits.mgrApprove)}) | پرداخت مالی (${getBucketLabel(d.stageWaits.financePay)}) | خرید/تحویل (${getBucketLabel(d.stageWaits.buyDeliver)}) | کد اموال (${getBucketLabel(d.stageWaits.assetCode)})`);
+          if (d.reworkOutOf10 !== null) lines.push('• نرخ برگشت در Nenus: ' + toFa(d.reworkOutOf10) + ' از ۱۰ مورد');
+
+          mapping = Object.assign(mapping, {
+            recommendedConfidence: (d.dataSource === 'system' && stats.count >= 3) ? 'sampled' : 'workshop',
+            wip,
+            wipBreakdown: {
+              ceo: Number(d.wipAtCeo) || 0,
+              holding: Number(d.wipAtHolding) || 0,
+              finance: Number(d.wipAtFinance) || 0,
+              sourcing: Number(d.wipAtSourcing) || 0,
+              assetCode: Number(d.wipAtAssetCode) || 0
+            },
+            oldestOpenDays: d.oldestOpenDays ? Number(d.oldestOpenDays) : null,
+            thPerWeek,
+            littleLeadTimeDays: (wip !== null && thPerWeek > 0) ? Number(((wip / thPerWeek) * 5).toFixed(1)) : null,
+            conditionalSplitsPct: splits,
+            reworkPct: d.reworkOutOf10 !== null ? d.reworkOutOf10 * 10 : null,
+            stationWaitMidpointsDays: {
+              mgrApprove: getBucketMid(d.stageWaits.mgrApprove),
+              financePay: getBucketMid(d.stageWaits.financePay),
+              buyDeliver: getBucketMid(d.stageWaits.buyDeliver),
+              assetCode: getBucketMid(d.stageWaits.assetCode)
+            },
+            sampledCasesStats: stats
+          });
+        }
+
+        if (d.pertBest || d.pertNormal || d.pertWorst) {
+          const u = (currentRole === 'onboarding' && d.pertUnit === 'hour') ? 'ساعت' : 'روز کاری';
+          lines.push(`• بازه زمانی (خوش‌بینانه‌ترین / معمول / بدترین): ${toFa(d.pertBest || '-')} / ${toFa(d.pertNormal || '-')} / ${toFa(d.pertWorst || '-')} ${u}`);
+        }
+        if (d.mainPain && d.mainPain.trim()) {
+          const painLabel = currentRole === 'hiring' ? 'گلوگاه اصلی شروع به کار (آنبوردینگ)' : 'گلوگاه اصلی از دید پاسخ‌گو';
+          lines.push('• ' + painLabel + ': ' + d.mainPain.trim());
+        }
+
+        const payload = {
+          company: 'شرکت مهندسی کسرا',
+          schemaVersion: 'v2_3_dateless',
+          roleKey: currentRole,
+          processTitle: meta.title,
+          submittedAt: new Date().toISOString(),
+          rawResponses: d,
+          consultantLeanMapping: mapping
+        };
+
+        return { text: lines.join('\n'), payload };
+      }
+
+      /* -------------------- VIEW NAVIGATION -------------------- */
+      function showView(name) {
+        document.getElementById('viewLanding').classList.toggle('hidden', name !== 'landing');
+        document.getElementById('viewWizard').classList.toggle('hidden', name !== 'wizard');
+        document.getElementById('viewDone').classList.toggle('hidden', name !== 'done');
+        document.getElementById('btnBackHome').classList.toggle('hidden', name === 'landing');
+        document.getElementById('safetyNotice').classList.toggle('hidden', name === 'done');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openRole(roleKey) {
+        if (!ROLE_META[roleKey]) return;
+        currentRole = roleKey;
+        currentStep = 1;
+        renderWizardStep();
+        showView('wizard');
+      }
+
+      function openDone() {
+        const res = buildSummaryAndJson();
+        document.getElementById('summaryPreviewBox').textContent = res.text;
+        document.getElementById('copySuccessHint').classList.add('hidden');
+        showView('done');
+      }
+
+      /* -------------------- EVENT DELEGATION -------------------- */
+      document.body.addEventListener('click', (e) => {
+        const selBtn = e.target.closest('[data-select-role]');
+        if (selBtn) { openRole(selBtn.dataset.selectRole); return; }
+
+        const copyLinkBtn = e.target.closest('[data-copy-link]');
+        if (copyLinkBtn) {
+          const r = copyLinkBtn.dataset.copyLink;
+          const base = window.location.href.split('?')[0].split('#')[0];
+          const url = base + '?role=' + r;
+          copyTextSafe(url, () => showToast('لینک مستقیم «' + ROLE_META[r].title + '» کپی شد.'));
+          return;
+        }
+
+        const stepBtn = e.target.closest('[data-jump-step]');
+        if (stepBtn && currentRole) {
+          const tgt = Number(stepBtn.dataset.jumpStep);
+          if (tgt > 1 && currentRole === 'hiring' && !db.hiring.department) {
+            showToast('لطفاً ابتدا دپارتمان خود را انتخاب کنید.');
+            return;
+          }
+          if (tgt > 1 && currentRole === 'onboarding' && !db.onboarding.unitId) {
+            showToast('لطفاً ابتدا واحد خود را انتخاب کنید.');
+            return;
+          }
+          currentStep = tgt;
+          renderWizardStep();
+          return;
+        }
+
+        const pillBtn = e.target.closest('[data-pill-field]');
+        if (pillBtn && currentRole) {
+          db[currentRole][pillBtn.dataset.pillField] = Number(pillBtn.dataset.pillVal);
+          saveDb();
+          renderWizardStep();
+          return;
+        }
+
+        const bucketBtn = e.target.closest('[data-bucket-target]');
+        if (bucketBtn && currentRole) {
+          const target = bucketBtn.dataset.bucketTarget;
+          const val = bucketBtn.dataset.bucketVal;
+          if (target.includes('.')) {
+            const [objKey, subKey] = target.split('.');
+            db[currentRole][objKey][subKey] = val;
+          } else {
+            db[currentRole][target] = val;
+          }
+          saveDb();
+          renderWizardStep();
+          return;
+        }
+
+        const srcBtn = e.target.closest('[data-source-val]');
+        if (srcBtn && currentRole) {
+          db[currentRole].dataSource = srcBtn.dataset.sourceVal;
+          saveDb();
+          renderWizardStep();
+          return;
+        }
+
+        const puBtn = e.target.closest('[data-pert-unit]');
+        if (puBtn && currentRole === 'onboarding') {
+          db.onboarding.pertUnit = puBtn.dataset.pertUnit;
+          saveDb();
+          renderWizardStep();
+          return;
+        }
+
+        const internBtn = e.target.closest('[data-toggle-intern]');
+        if (internBtn && currentRole === 'hiring') {
+          db.hiring.hasInternship = internBtn.dataset.toggleIntern;
+          saveDb();
+          renderWizardStep();
+          return;
+        }
+
+        const day1Btn = e.target.closest('[data-toggle-day1]');
+        if (day1Btn && currentRole === 'hiring') {
+          const id = day1Btn.dataset.toggleDay1;
+          let arr = Array.isArray(db.hiring.day1NotReady) ? db.hiring.day1NotReady.slice() : [];
+          if (id === 'all_ready') {
+            arr = arr.includes('all_ready') ? [] : ['all_ready'];
+          } else {
+            arr = arr.filter((x) => x !== 'all_ready');
+            if (arr.includes(id)) arr = arr.filter((x) => x !== id);
+            else arr.push(id);
+          }
+          db.hiring.day1NotReady = arr;
+          saveDb();
+          renderWizardStep();
+          return;
+        }
+
+        if (e.target.closest('[data-add-case]') && currentRole) {
+          const list = db[currentRole].cases;
+          const maxRows = currentRole === 'onboarding' ? 3 : 5;
+          if (list.length < maxRows) {
+            if (currentRole === 'hiring') list.push({ title: '', totalDays: '', bottleneck: '', bottleneckOther: '' });
+            else if (currentRole === 'onboarding') list.push({ dept: '', totalDays: '', delayReason: '', delayReasonOther: '' });
+            else if (currentRole === 'admin_buy') list.push({ title: '', tier: '10to50', totalDays: '', bottleneck: '' });
+            else list.push({ title: '', kind: 'consumable', totalDays: '', bottleneck: '' });
+            saveDb();
+            renderWizardStep();
+          }
+          return;
+        }
+
+        const delCaseBtn = e.target.closest('[data-del-case]');
+        if (delCaseBtn && currentRole) {
+          const idx = Number(delCaseBtn.dataset.delCase);
+          if (db[currentRole].cases.length > 1) {
+            db[currentRole].cases.splice(idx, 1);
+            saveDb();
+            renderWizardStep();
+          }
+          return;
+        }
+      });
+
+      document.getElementById('wizardBody').addEventListener('input', (e) => {
+        if (!currentRole) return;
+        const el = e.target;
+        const d = db[currentRole];
+        if (el.dataset.field) {
+          d[el.dataset.field] = el.value;
+          saveDb();
+        } else if (el.dataset.caseIdx !== undefined) {
+          const idx = Number(el.dataset.caseIdx);
+          const key = el.dataset.caseKey;
+          if (d.cases[idx]) {
+            d.cases[idx][key] = el.value;
+            saveDb();
+          }
+        } else if (el.dataset.hrDept) {
+          d.hrDeptCounts[el.dataset.hrDept] = el.value;
+          saveDb();
+        } else if (el.dataset.hrExit) {
+          if (!d.hrExitCounts) d.hrExitCounts = {};
+          d.hrExitCounts[el.dataset.hrExit] = el.value;
+          saveDb();
+        } else if (el.dataset.hrUnder6m) {
+          if (!d.hrExitUnder6mCounts) d.hrExitUnder6mCounts = {};
+          d.hrExitUnder6mCounts[el.dataset.hrUnder6m] = el.value;
+          saveDb();
+        }
+      });
+
+      document.getElementById('wizardBody').addEventListener('change', (e) => {
+        if (!currentRole) return;
+        const el = e.target;
+        if (el.dataset.field === 'department' && currentRole === 'hiring') {
+          db.hiring.department = el.value;
+          saveDb();
+          renderWizardStep();
+        } else if (el.dataset.field === 'unitId' && currentRole === 'onboarding') {
+          db.onboarding.unitId = el.value;
+          saveDb();
+          renderWizardStep();
+        } else if (el.dataset.field === 'hasChecklist' && currentRole === 'onboarding') {
+          db.onboarding.hasChecklist = el.value;
+          saveDb();
+        } else if (el.dataset.caseIdx !== undefined) {
+          const idx = Number(el.dataset.caseIdx);
+          const key = el.dataset.caseKey;
+          if (db[currentRole].cases[idx]) {
+            db[currentRole].cases[idx][key] = el.value;
+            saveDb();
+            if (key === 'bottleneck' || key === 'delayReason') {
+              renderWizardStep();
+            }
+          }
+        }
+      });
+
+      document.getElementById('btnPrevStep').addEventListener('click', () => {
+        if (currentStep > 1) {
+          currentStep--;
+          renderWizardStep();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('btnNextStep').addEventListener('click', () => {
+        if (!currentRole) return;
+        const totalSteps = ROLE_META[currentRole].steps.length;
+        if (currentStep === 1 && currentRole === 'hiring' && !db.hiring.department) {
+          showToast('لطفاً ابتدا دپارتمان خود را انتخاب کنید.');
+          return;
+        }
+        if (currentStep === 1 && currentRole === 'onboarding' && !db.onboarding.unitId) {
+          showToast('لطفاً ابتدا واحد خود را انتخاب کنید.');
+          return;
+        }
+        if (currentStep < totalSteps) {
+          currentStep++;
+          renderWizardStep();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          openDone();
+        }
+      });
+
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        currentRole = null;
+        showView('landing');
+      });
+
+      document.getElementById('btnEditAgain').addEventListener('click', () => {
+        showView('wizard');
+      });
+
+      document.getElementById('btnResetForm').addEventListener('click', () => {
+        if (!currentRole) return;
+        if (confirm('آیا اطلاعات واردشده در این فرم پاک شود؟')) {
+          db[currentRole] = createDefaultData()[currentRole];
+          saveDb();
+          currentStep = 1;
+          renderWizardStep();
+          showToast('فرم پاک شد.');
+        }
+      });
+
+      document.getElementById('btnCopySummary').addEventListener('click', () => {
+        const res = buildSummaryAndJson();
+        copyTextSafe(res.text, () => {
+          document.getElementById('copySuccessHint').classList.remove('hidden');
+          showToast('متن پاسخ‌ها کپی شد!');
+        });
+      });
+
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const res = buildSummaryAndJson();
+        const blob = new Blob([JSON.stringify(res.payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kasra_' + currentRole + '_v2_3_response.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('فایل JSON دانلود شد.');
+      });
+
+      // Startup direct role routing via ?role=... or #...
+      const params = new URLSearchParams(window.location.search);
+      const roleParam = params.get('role') || window.location.hash.replace('#', '');
+      if (ROLE_META[roleParam]) {
+        openRole(roleParam);
+      } else {
+        showView('landing');
+      }
+    })();
+  </script>
+</body>
+</html>
